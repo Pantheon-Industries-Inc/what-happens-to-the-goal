@@ -2,6 +2,7 @@
 """GM seed-averaged cross-state d_comp heatmaps (Euclidean/Fisher x post-ReLU h_pre/h_fc), states grouped by line bearing."""
 from __future__ import annotations
 
+import argparse
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -46,6 +47,7 @@ def load_seed_matrices(tap: str, key: str) -> list[np.ndarray]:
 
 
 def main() -> None:
+    argparse.ArgumentParser(description=__doc__).parse_args()
     apply_style()
 
     # Cellwise averaging is only valid if every seed stores its states in the same order.

@@ -2,6 +2,7 @@
 """Diagnostic: GM cross-state d_comp heatmaps under raw, bearing, action-pair and distance state orderings."""
 from __future__ import annotations
 
+import argparse
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -184,6 +185,7 @@ def build_ordering_figure(name: str, title: str, order_fn) -> dict:
 
 
 def main() -> None:
+    argparse.ArgumentParser(description=__doc__).parse_args()
     import json
     all_reports = {}
     for name, (title, order_fn) in ORDERINGS.items():

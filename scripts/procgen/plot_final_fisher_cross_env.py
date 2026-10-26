@@ -1,6 +1,7 @@
 """Cross-environment Fisher figures: G vs D_F decomposition (main and appendix) and the signed target-selection raincloud."""
 from __future__ import annotations
 
+import argparse
 import os
 import csv
 import json
@@ -371,6 +372,7 @@ def fig_raincloud() -> None:
 
 
 def main() -> None:
+    argparse.ArgumentParser(description=__doc__).parse_args()
     print("=== provenance ===", flush=True)
     fig_decomposition(("black", "texture"), "fig_fisher_g_vs_df_appendix", (11.5, 6.2))
     fig_decomposition(("black",), "fig_main_fisher_g_vs_df", (5.5, 1.85), compact=True,
