@@ -287,7 +287,8 @@ def main() -> None:
                        for k, v in splits.items()},
             "primary_split": args.primary_split_file,
             "code_sha256": {p: sha256_file(ROOT / p) for p in (
-                "scripts/canon_geometry_core.py", "scripts/canon_geometry_run.py", "scripts/canon_geometry_io.py",
+                "scripts/procgen/canon_geometry_core.py", "scripts/procgen/canon_geometry_run.py",
+                "scripts/procgen/canon_geometry_io.py",
                 "src/gm_geometry/probes/ras_bank_io.py")},
             "edits": args.edits,
             "d_comp_convention": ("D_COMP = Delta_colour - Delta_shape = h(colour-edited) - h(shape-edited) "

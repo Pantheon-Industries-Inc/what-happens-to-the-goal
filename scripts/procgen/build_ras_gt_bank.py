@@ -38,15 +38,14 @@ def state_api(env):
         cur = getattr(cur, "env", getattr(cur, "venv", getattr(cur, "_env", None)))
     raise RuntimeError("could not find the procgen state API under the env wrappers")
 CODE_FILES = ("src/gm_geometry/probes/ras_gt_bank.py", "src/gm_geometry/probes/procgen_agent_state.py",
-              "scripts/build_ras_gt_bank.py")
+              "scripts/procgen/build_ras_gt_bank.py")
 
 
 def builder_code_hash() -> str:
-    """sha256 over the builder's own source files (also found under pkg/ and run_scripts/ in packaged copies)."""
+    """sha256 over the builder's own source files."""
     h = hashlib.sha256()
     for rel in CODE_FILES:
-        cand = [ROOT / rel, ROOT / rel.replace("src/", "pkg/").replace("scripts/", "run_scripts/")]
-        h.update(next(p for p in cand if p.exists()).read_bytes())
+        h.update((ROOT / rel).read_bytes())
     return h.hexdigest()
 
 

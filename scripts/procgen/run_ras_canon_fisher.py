@@ -41,11 +41,10 @@ EDITS = {
 }
 GEOMETRY_EDITS = ("shape", "colour")
 TAPS = ("h_pre", "h_fc")
-SOURCE_FILES = ("scripts/run_ras_canon_fisher.py", "src/gm_geometry/probes/ras_bank_io.py",
+SOURCE_FILES = ("scripts/procgen/run_ras_canon_fisher.py", "src/gm_geometry/probes/ras_bank_io.py",
                 "src/gm_geometry/probes/ras_gt_bank.py", "src/gm_geometry/probes/h_fc_steering.py",
                 "src/gm_geometry/probes/h_pre_steering.py", "src/gm_geometry/probes/fisher.py",
                 "src/gm_geometry/probes/procgen_agent_state.py", "src/gm_geometry/utils/seeding.py")
-BUNDLE_MAP = {"scripts/": "run_scripts/", "src/gm_geometry/": "pkg/gm_geometry/"}
 
 
 def sha256_file(path: Path) -> str:
@@ -53,12 +52,7 @@ def sha256_file(path: Path) -> str:
 
 
 def source_hashes() -> dict:
-    out = {}
-    for rel in SOURCE_FILES:
-        cand = [ROOT / rel] + [ROOT / rel.replace(a, b, 1) for a, b in BUNDLE_MAP.items() if rel.startswith(a)]
-        hit = next((c for c in cand if c.is_file()), None)
-        out[rel] = sha256_file(hit) if hit else None
-    return out
+    return {rel: sha256_file(ROOT / rel) for rel in SOURCE_FILES}
 
 
 def obs_rgb(obs) -> np.ndarray:
@@ -403,7 +397,7 @@ def main() -> None:
         meta = {"background": args.background, "cohort": cohort, "seed": seed, "ckpt_label": label,
                 "ckpt_path": str(ck) if ck else f"random_init(torch.manual_seed={init_seed})",
                 "ckpt_sha256": ck_sha or "", "canonical_bank_sha256": info["canonical_bank_sha256"],
-                "code_sha256": src["scripts/run_ras_canon_fisher.py"]}
+                "code_sha256": src["scripts/procgen/run_ras_canon_fisher.py"]}
         res = score_checkpoint(policy, world, args, meta=meta, out_dir=args.out)
         manifest["checkpoints"][label] = {**meta, **res}
         (args.out / f"manifest_{args.background}.json").write_text(json.dumps(manifest, indent=1, default=str))

@@ -138,9 +138,9 @@ def main() -> None:
             per_seed.append(f"| {r['cohort']} | {r['background']} | {r['tap']} | {r['seed']} | "
                             f"{_num(r['swapaxis/d_comp/eval50/frac_par_F'], 3)} | "
                             f"{_num(r['swapaxis/d_comp/eval50/sign_agree_F'], 3)} |")
-    code = {f: sha256_file(ROOT / f) for f in ("scripts/canon_geometry_axis_projection.py",
-                                               "scripts/canon_geometry_core.py", "scripts/canon_geometry_io.py",
-                                               "scripts/canon_geometry_run.py", "scripts/canon_geometry_report.py")}
+    code = {f"scripts/procgen/{f}": sha256_file(Path(__file__).resolve().parent / f)
+            for f in ("canon_geometry_axis_projection.py", "canon_geometry_core.py", "canon_geometry_io.py",
+                      "canon_geometry_run.py", "canon_geometry_report.py")}
     prov = {"canonical_bank_sha256": st["canonical_bank_sha256"], "primary_split_sha256": sp["split_sha256"],
             "code_sha256": code, "source_files": srcs}
     lines += per_seed + ["", "Provenance: `axis_projection_provenance.json`; raw per-seed rows: "

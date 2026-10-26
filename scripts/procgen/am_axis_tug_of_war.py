@@ -236,7 +236,7 @@ def main() -> None:
     prov = {"canonical_bank_sha256": st["canonical_bank_sha256"], "primary_split": PRIMARY_SPLIT_FILE,
             "split_sha256": sp["split_sha256"], "n_fit": int(sp["fit"].sum()), "n_eval": int(sp["eval"].sum()),
             "background": "black", "tap": "h_fc", "source_files_sha256": srcs,
-            "code_sha256": {"scripts/am_axis_tug_of_war.py": sha(Path(__file__))},
+            "code_sha256": {"scripts/procgen/am_axis_tug_of_war.py": sha(Path(__file__))},
             "checks": checks,
             "conventions": {
                 "u": "unit_mean: unit sign-folded mean of d_comp/||d_comp|| over the 146 fit states "
