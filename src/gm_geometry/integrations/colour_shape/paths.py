@@ -21,9 +21,7 @@ def resolve_train_root(root: Path | None = None) -> Path:
         return Path(env)
     for rel in (
         "external/colour-shape-goal-misgeneralization/train-procgen",
-        "vendored/cs-train-procgen",
         "external/train-procgen-pytorch",
-        "vendored/train-procgen-pytorch",
     ):
         p = root / rel
         if (p / "common" / "model.py").exists():
@@ -35,9 +33,7 @@ def resolve_procgen_root(root: Path | None = None) -> Path:
     root = root or repo_root()
     for rel in (
         "external/colour-shape-goal-misgeneralization/procgenAISC",
-        "vendored/cs-procgenAISC",
         "external/procgenAISC",
-        "vendored/procgenAISC",
     ):
         p = root / rel
         if (p / "procgen").exists():

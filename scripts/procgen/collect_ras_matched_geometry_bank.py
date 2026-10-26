@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-for _p in (ROOT / "pkg", ROOT / "src"):
+for _p in (ROOT / "src",):
     if _p.exists():
         sys.path.insert(0, str(_p))
 

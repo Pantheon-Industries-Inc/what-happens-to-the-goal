@@ -13,9 +13,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 for _p in (
-    ROOT / "src", ROOT / "scripts" / "procgen", ROOT / "pkg", ROOT / "run_scripts",
-    ROOT / "external" / "train-procgen-pytorch", ROOT / "vendored" / "train-procgen-pytorch",
-    ROOT / "external" / "procgenAISC", ROOT / "vendored" / "procgenAISC",
+    ROOT / "src", ROOT / "scripts" / "procgen",
+    ROOT / "external" / "train-procgen-pytorch", ROOT / "external" / "procgenAISC",
 ):
     if _p.exists() and str(_p) not in sys.path:
         sys.path.insert(0, str(_p))

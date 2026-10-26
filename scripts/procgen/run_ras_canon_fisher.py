@@ -15,8 +15,8 @@ import torch
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-for p in (ROOT / "pkg", ROOT / "src", ROOT / "vendored" / "cs-train-procgen",
-          ROOT / "vendored" / "train-procgen-pytorch", ROOT / "vendored" / "cs-procgenAISC"):
+CS = ROOT / "external" / "colour-shape-goal-misgeneralization"
+for p in (ROOT / "src", CS / "train-procgen", CS / "procgenAISC"):
     if p.exists():
         sys.path.insert(0, str(p))
 
@@ -136,7 +136,7 @@ def build_world(states: list[dict], use_backgrounds: bool) -> list[dict]:
 def load_policy(ckpt: Path | None, device, *, init_seed: int | None = None):
     from common.model import ImpalaModel
     from common.policy import CategoricalPolicy
-    cfg = next(c for c in (ROOT / "vendored" / "cs-train-procgen", ROOT / "vendored" / "train-procgen-pytorch")
+    cfg = next(c for c in (CS / "train-procgen", ROOT / "external" / "train-procgen-pytorch")
                if (c / "hyperparams/procgen/config.yml").exists())
     recurrent = yaml.safe_load(open(cfg / "hyperparams/procgen/config.yml"))["hard-500"]["recurrent"]
     assert recurrent is False

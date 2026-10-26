@@ -30,20 +30,18 @@ T975_DF2 = 4.302652729911275
 
 
 def setup_imports() -> None:
-    """Put the vendored colour-shape procgen and cs-train-procgen `common` ahead of procgenAISC and train-procgen-pytorch.
+    """Put the colour-shape procgen and its train-procgen `common` ahead of procgenAISC and train-procgen-pytorch.
 
     Must run before fisher_input_saliency adds the latter to sys.path.
     """
-    import os
-    scratch = Path(os.environ["GM_GEOMETRY_ROOT"])
-    for p in (ROOT / "scripts" / "procgen", ROOT / "src", scratch / "vendored" / "cs-train-procgen",
-              scratch / "vendored" / "cs-procgenAISC"):
+    cs = ROOT / "external" / "colour-shape-goal-misgeneralization"
+    for p in (ROOT / "scripts" / "procgen", ROOT / "src", cs / "train-procgen", cs / "procgenAISC"):
         sys.path.insert(0, str(p))
     import procgen.env as pe
     lib = Path(pe.__file__).parent / ".build" / "relwithdebinfo"
     pe.build = lambda debug=False, package=False: str(lib)
     import common.model  # noqa: F401
-    assert "cs-procgenAISC" in pe.__file__ and "cs-train-procgen" in sys.modules["common.model"].__file__
+    assert str(cs) in pe.__file__ and str(cs) in sys.modules["common.model"].__file__
 
 
 def pick_device():

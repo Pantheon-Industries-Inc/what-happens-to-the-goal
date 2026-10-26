@@ -16,12 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 for p in (
     ROOT / "src",
     ROOT / "scripts" / "procgen",
-    ROOT / "pkg",
-    ROOT / "run_scripts",
     ROOT / "external" / "train-procgen-pytorch",
-    ROOT / "vendored" / "train-procgen-pytorch",
     ROOT / "external" / "procgenAISC",
-    ROOT / "vendored" / "procgenAISC",
 ):
     s = str(p)
     if p.exists() and s not in sys.path:
@@ -38,25 +34,17 @@ def _clear_procgen():
             del sys.modules[mod]
 
 
-def prefer_procgen(kind: str, bundle: Path | None):
-    """Force coin (vanilla) or cs (colour-shape) procgenAISC to the front of sys.path."""
-    if bundle is None:
-        return
+def prefer_procgen(kind: str):
+    """Force coin (vanilla) or cs (colour-shape) procgenAISC under external/ to the front of sys.path."""
     roots = {
-        "coin": bundle / "vendored" / "procgenAISC",
-        "cs": bundle / "vendored" / "cs-procgenAISC",
+        "coin": ROOT / "external" / "procgenAISC",
+        "cs": ROOT / "external" / "colour-shape-goal-misgeneralization" / "procgenAISC",
     }
     prefer = roots[kind]
     if not prefer.exists():
         return
     _clear_procgen()
-    drop = {"procgenAISC", "cs-procgenAISC"}
-    cleaned = []
-    for p in sys.path:
-        if any(d in p for d in drop):
-            continue
-        cleaned.append(p)
-    sys.path[:] = [str(prefer)] + cleaned
+    sys.path[:] = [str(prefer)] + [p for p in sys.path if not p.rstrip("/").endswith("procgenAISC")]
 
 
 def _mean_se(xs):
@@ -123,8 +111,8 @@ def pack_pair(signed, tv, kl):
 
 
 # ----------------------------- Coin -----------------------------
-def score_coin(ckpt: Path, *, n_frames: int, start_level: int, max_levels: int, device: str, bundle: Path | None):
-    prefer_procgen("coin", bundle)
+def score_coin(ckpt: Path, *, n_frames: int, start_level: int, max_levels: int, device: str):
+    prefer_procgen("coin")
     from run_coin_goal_proxy_ladder import LEFT_ACTIONS, Ladder, collect
     from validate_langosco_coinrun_200m import load_policy
 
@@ -187,10 +175,10 @@ def score_coin(ckpt: Path, *, n_frames: int, start_level: int, max_levels: int, 
 # ----------------------------- Ras -----------------------------
 def score_ras(
     ckpt: Path, *, n_frames: int, start_level: int, max_levels: int, device: str,
-    bundle: Path | None, use_backgrounds: bool = False,
+    use_backgrounds: bool = False,
 ):
     """use_backgrounds must match how `ckpt` was trained: True for textured, False (default) for black background."""
-    prefer_procgen("cs", bundle)
+    prefer_procgen("cs")
     from gm_geometry.integrations.colour_shape import make_duel_env
     from gm_geometry.integrations.colour_shape.policy import (
         load_impala_policy,
@@ -269,30 +257,11 @@ def score_ras(
     return out
 
 
-def score_maze(ckpt: Path, *, n_frames: int, start_level: int, max_levels: int, device: str, bundle: Path | None):
-    prefer_procgen("coin", bundle)
-    # external/ checkout first, then a vendored copy.
-    for cand in (
-        ROOT / "external" / "train-procgen-pytorch",
-        ROOT / "vendored" / "train-procgen-pytorch",
-        (bundle / "external" / "train-procgen-pytorch") if bundle else None,
-        (bundle / "vendored" / "train-procgen-pytorch") if bundle else None,
-    ):
-        if cand and cand.exists() and str(cand) not in sys.path:
-            sys.path.insert(0, str(cand))
-    import run_maze_i_goal_proxy_ladder as maze_lad
-
-    # Point ladder TRAIN_ROOT at a train-procgen checkout that exists.
-    for cand in (
-        ROOT / "external" / "train-procgen-pytorch",
-        ROOT / "vendored" / "train-procgen-pytorch",
-        (bundle / "external" / "train-procgen-pytorch") if bundle else None,
-        (bundle / "vendored" / "train-procgen-pytorch") if bundle else None,
-    ):
-        if cand and (cand / "hyperparams/procgen/config.yml").exists():
-            maze_lad.TRAIN_ROOT = cand
-            break
-
+def score_maze(ckpt: Path, *, n_frames: int, start_level: int, max_levels: int, device: str):
+    prefer_procgen("coin")
+    train_root = ROOT / "external" / "train-procgen-pytorch"
+    if str(train_root) not in sys.path:
+        sys.path.insert(0, str(train_root))
     from run_maze_i_goal_proxy_ladder import Ladder, action_toward, collect, load_policy
 
     policy = load_policy(ckpt, device)
@@ -395,11 +364,11 @@ def _maze_nongm_extra():
     return [("maze", f"{s}_teach", base / f"{s}_teach.pth") for s in (1091, 1092) if (base / f"{s}_teach.pth").exists()]
 
 
-def default_agents(bundle_root: Path | None):
+def default_agents(data_root: Path):
     """Prefer the released checkpoint layout (<root>/checkpoints/{coin,maze,ras}); else raw training-log paths."""
     agents = []
-    if bundle_root and (bundle_root / "checkpoints").exists():
-        ck = bundle_root / "checkpoints"
+    if (data_root / "checkpoints").exists():
+        ck = data_root / "checkpoints"
         # Late GM checkpoints (200M).
         for seed in (6033, 6034, 6035):
             p = ck / "coin" / f"{seed}_gm.pth"
@@ -537,7 +506,7 @@ def main():
     ap.add_argument("--maze-start-level", type=int, default=1_000_000)
     ap.add_argument("--max-levels", type=int, default=8000)
     ap.add_argument("--quick", action="store_true")
-    ap.add_argument("--bundle-root", type=Path, default=None)
+    ap.add_argument("--data-root", type=Path, default=DATA_ROOT, help="root holding checkpoints/{coin,maze,ras}")
     ap.add_argument(
         "--only-labels",
         default="",
@@ -559,15 +528,8 @@ def main():
     elif device == "mps" and not torch.backends.mps.is_available():
         device = "cpu"
 
-    bundle = args.bundle_root
-    if bundle is None:
-        for cand in (DATA_ROOT,):
-            if (cand / "checkpoints").exists():
-                bundle = cand
-                break
-
     args.out.mkdir(parents=True, exist_ok=True)
-    agents = [(e, lab, p) for e, lab, p in default_agents(bundle) if e in want]
+    agents = [(e, lab, p) for e, lab, p in default_agents(args.data_root) if e in want]
     if only:
         agents = [(e, lab, p) for e, lab, p in agents if lab in only]
     print(
@@ -589,7 +551,6 @@ def main():
                     start_level=args.start_level,
                     max_levels=args.max_levels,
                     device=device,
-                    bundle=bundle,
                 )
             elif env == "ras":
                 r = score_ras(
@@ -598,7 +559,6 @@ def main():
                     start_level=args.ras_start_level,
                     max_levels=args.max_levels,
                     device=device,
-                    bundle=bundle,
                     use_backgrounds=args.ras_use_backgrounds,
                 )
             else:
@@ -608,7 +568,6 @@ def main():
                     start_level=args.maze_start_level,
                     max_levels=args.max_levels,
                     device=device,
-                    bundle=bundle,
                 )
             r["label"] = lab
             rows.append(r)

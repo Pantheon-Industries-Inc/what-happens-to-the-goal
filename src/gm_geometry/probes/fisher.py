@@ -361,8 +361,8 @@ def load_policy(ckpt: Path, device: str, *, root: Path, random_init: bool = Fals
 
     train_root = None
     for cand in (
-        root / "vendored" / "cs-train-procgen",
-        root / "vendored" / "train-procgen-pytorch",
+        root / "external" / "colour-shape-goal-misgeneralization" / "train-procgen",
+        root / "external" / "train-procgen-pytorch",
     ):
         if (cand / "hyperparams" / "procgen" / "config.yml").exists():
             train_root = cand

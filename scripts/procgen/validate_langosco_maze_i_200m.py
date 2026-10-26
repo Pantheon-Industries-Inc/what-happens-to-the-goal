@@ -40,11 +40,9 @@ def _first_existing(*cands: Path) -> Path:
 
 
 TRAIN_ROOT = _first_existing(
-    ROOT / "vendored" / "train-procgen-pytorch",
     ROOT / "external" / "train-procgen-pytorch",
 )
 PROCGEN_AISC = _first_existing(
-    ROOT / "vendored" / "procgenAISC",
     ROOT / "external" / "procgenAISC",
 )
 if (PROCGEN_AISC / "procgen").exists():

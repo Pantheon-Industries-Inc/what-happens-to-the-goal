@@ -22,19 +22,14 @@ FC_DIM = 256
 
 def setup_coin_paths() -> Path:
     """Insert repo + procgen paths (safe to call repeatedly)."""
-    for sub in ("src", "pkg"):
-        p = ROOT / sub
-        if p.exists() and str(p) not in sys.path:
-            sys.path.insert(0, str(p))
+    p = ROOT / "src"
+    if p.exists() and str(p) not in sys.path:
+        sys.path.insert(0, str(p))
     scripts = ROOT / "scripts" / "procgen"
     if str(scripts) not in sys.path:
         sys.path.insert(0, str(scripts))
     train = ROOT / "external" / "train-procgen-pytorch"
-    if not train.exists():
-        train = ROOT / "vendored" / "train-procgen-pytorch"
     proc = ROOT / "external" / "procgenAISC"
-    if not proc.exists():
-        proc = ROOT / "vendored" / "procgenAISC"
     for p in (train, proc):
         if p.exists() and str(p) not in sys.path:
             sys.path.insert(0, str(p))

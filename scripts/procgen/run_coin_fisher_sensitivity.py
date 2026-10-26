@@ -13,16 +13,9 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "external" / "train-procgen-pytorch"))
-# Vendored layout
-sys.path.insert(0, str(ROOT / "pkg"))
-sys.path.insert(0, str(ROOT / "run_scripts"))
-sys.path.insert(0, str(ROOT / "vendored" / "train-procgen-pytorch"))
 PROCGEN_AISC = ROOT / "external" / "procgenAISC"
 if (PROCGEN_AISC / "procgen").exists():
     sys.path.insert(0, str(PROCGEN_AISC))
-VENDORED_AISC = ROOT / "vendored" / "procgenAISC"
-if (VENDORED_AISC / "procgen").exists():
-    sys.path.insert(0, str(VENDORED_AISC))
 
 from gm_geometry.probes.coin_location import (  # noqa: E402
     BLOCK3_HW,
@@ -80,7 +73,6 @@ def load_init_policy(ckpt_for_arch: Path, device: str, init_seed: int | None = N
     # Architecture matches load_policy in validate_langosco_coinrun_200m.
     train_cfg = None
     for cand in (
-        ROOT / "vendored" / "train-procgen-pytorch",
         ROOT / "external" / "train-procgen-pytorch",
     ):
         cfg = cand / "hyperparams" / "procgen" / "config.yml"

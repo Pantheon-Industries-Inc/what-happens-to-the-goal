@@ -131,7 +131,7 @@ def coin_native(a):
 
 def am_imports(root):
     import am_oracle_fix as AF
-    AF.pod_setup(Path(root))
+    AF.setup_paths(Path(root))
     import head_rewire_ras_maze as hrm
     return AF, hrm
 

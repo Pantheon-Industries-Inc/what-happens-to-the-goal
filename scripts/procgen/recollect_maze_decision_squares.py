@@ -19,9 +19,7 @@ def _add_paths(root: Path) -> None:
     for p in (
         root / "src",
         root / "external" / "procgenAISC",
-        root / "vendored" / "train-procgen-pytorch",
         root / "external" / "train-procgen-pytorch",
-        root / "run_scripts",
         root / "scripts" / "procgen",
     ):
         s = str(p)
@@ -71,7 +69,6 @@ def make_env(env_name: str, *, start_level: int, num_threads: int = 2):
 def load_policy(checkpoint: Path, device: str):
     train_root = None
     for cand in (
-        ROOT / "vendored" / "train-procgen-pytorch",
         ROOT / "external" / "train-procgen-pytorch",
     ):
         if (cand / "hyperparams/procgen/config.yml").exists():

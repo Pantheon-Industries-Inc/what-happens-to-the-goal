@@ -37,25 +37,18 @@ def _parse_env_flag() -> str:
 _ENV = _parse_env_flag()
 TRAIN_ROOT = _existing(
     ROOT / "external" / "train-procgen-pytorch",
-    ROOT / "vendored" / "train-procgen-pytorch",
 )
 PROCGEN_AISC = _existing(
     ROOT / "external" / "procgenAISC",
-    ROOT / "vendored" / "procgenAISC",
 )
 CS_PROC = _existing(
     ROOT / "external" / "colour-shape-goal-misgeneralization" / "procgenAISC",
-    ROOT / "vendored" / "cs-procgenAISC",
 )
 CS_TRAIN = _existing(
     ROOT / "external" / "colour-shape-goal-misgeneralization" / "train-procgen",
-    ROOT / "vendored" / "cs-train-procgen",
 )
 
-for sub in ("src", "pkg"):
-    subroot = ROOT / sub
-    if subroot.exists():
-        sys.path.insert(0, str(subroot))
+sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(TRAIN_ROOT))
 
 from gm_geometry.utils import device as pick_device  # noqa: E402

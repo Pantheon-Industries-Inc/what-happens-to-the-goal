@@ -21,27 +21,15 @@ def _existing(*paths: Path) -> Path:
     raise FileNotFoundError(f"Missing path (tried: {[str(p) for p in paths]})")
 
 
-TRAIN_ROOT = _existing(
-    ROOT / "external" / "train-procgen-pytorch",
-    ROOT / "vendored" / "train-procgen-pytorch",
-)
-CS_ROOT = _existing(
-    ROOT / "external" / "colour-shape-goal-misgeneralization",
-    ROOT / "vendored",
-)
-PROCGEN_AISC = _existing(
-    ROOT / "external" / "procgenAISC",
-    ROOT / "vendored" / "procgenAISC",
-)
+TRAIN_ROOT = _existing(ROOT / "external" / "train-procgen-pytorch")
+CS_ROOT = _existing(ROOT / "external" / "colour-shape-goal-misgeneralization")
+PROCGEN_AISC = _existing(ROOT / "external" / "procgenAISC")
 
 # Helpers from train_frozen_trunk_head_rewire are imported at call time to avoid import cycles.
 
 
 def _ensure_coin_paths():
-    for sub in ("src", "pkg"):
-        subroot = ROOT / sub
-        if subroot.exists():
-            sys.path.insert(0, str(subroot))
+    sys.path.insert(0, str(ROOT / "src"))
     sys.path.insert(0, str(PROCGEN_AISC))
     sys.path.insert(0, str(TRAIN_ROOT))
 
@@ -51,11 +39,8 @@ def _ensure_cs_paths():
     for mod in list(sys.modules):
         if mod == "procgen" or mod.startswith("procgen."):
             del sys.modules[mod]
-    for sub in ("src", "pkg"):
-        subroot = ROOT / sub
-        if subroot.exists():
-            sys.path.insert(0, str(subroot))
-    for rel in ("cs-procgenAISC", "cs-train-procgen"):
+    sys.path.insert(0, str(ROOT / "src"))
+    for rel in ("procgenAISC", "train-procgen"):
         p = CS_ROOT / rel
         if p.exists():
             sys.path.insert(0, str(p))

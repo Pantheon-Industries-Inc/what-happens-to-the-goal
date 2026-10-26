@@ -33,7 +33,7 @@ TAP_OFFSET = {"block3": 0, "fc": 100}
 ARM_OFFSET = {"rewire": 0, "random_proj": 1}
 
 
-def pod_setup(root):
+def setup_paths(root):
     """Make the Procgen code under `root` importable for the Attribute Maze runs."""
     os.environ["GM_GEOMETRY_ROOT"] = str(root)
     add_procgen_paths(root, attribute_maze=True)
@@ -52,7 +52,7 @@ def cmd_collect(a):
     """One driver of one cohort's oracle bank, both label sets; run once per driver in its own process."""
     import torch
 
-    pod_setup(a.root)
+    setup_paths(a.root)
     import head_rewire_ras_maze as hrm
     import am_oracle as rof
 
@@ -98,12 +98,12 @@ TOL = dict(max_rel_levels_per_driver=0.01, tie_hist_tv=0.005, rel_terminal=0.01)
 def tolerance(check, n_frames):
     lv = check["levels_tried_per_driver"]
     th = check["tie_size_hist"]
-    keys = set(th["pod"]) | set(th["paper"])
+    keys = set(th["rerun"]) | set(th["paper"])
     tc = check["n_terminal_checks_passed"]
-    t = dict(max_rel_levels_per_driver=max(abs(x - y) / y for x, y in zip(lv["pod"], lv["paper"])),
-             drivers_exact=int(sum(x == y for x, y in zip(lv["pod"], lv["paper"]))),
-             tie_hist_tv=sum(abs(th["pod"].get(k, 0) - th["paper"].get(k, 0)) for k in keys) / 2 / n_frames,
-             rel_terminal=abs(tc["pod"] - tc["paper"]) / tc["paper"])
+    t = dict(max_rel_levels_per_driver=max(abs(x - y) / y for x, y in zip(lv["rerun"], lv["paper"])),
+             drivers_exact=int(sum(x == y for x, y in zip(lv["rerun"], lv["paper"]))),
+             tie_hist_tv=sum(abs(th["rerun"].get(k, 0) - th["paper"].get(k, 0)) for k in keys) / 2 / n_frames,
+             rel_terminal=abs(tc["rerun"] - tc["paper"]) / tc["paper"])
     t["passed"] = all(t[k] <= v for k, v in TOL.items())
     return t
 
@@ -138,7 +138,7 @@ def cmd_merge(a):
                 tie_size_hist={str(k): int(v) for k, v in enumerate(tie) if v},
                 n_terminal_checks_passed=sum(s["n_terminal_checks_passed"] for s in st),
                 n_levels_tried=sum(s["n_levels_tried"] for s in st))
-    check = {k: dict(pod=mine[k], paper=paper[k], match=mine[k] == paper[k]) for k in mine}
+    check = {k: dict(rerun=mine[k], paper=paper[k], match=mine[k] == paper[k]) for k in mine}
     drv = np.repeat(np.arange(6), FRAMES_PER_DRIVER)
     summary = dict(
         cohort=a.cohort, reproduces_paper_bank=all(c["match"] for c in check.values()), check=check,
@@ -165,7 +165,7 @@ def cmd_merge(a):
 
 def cmd_evalgeom(a):
     """Gem-free reachability and label differences on the 1000 eval levels (start state only; walls/objects per level)."""
-    pod_setup(a.root)
+    setup_paths(a.root)
     import head_rewire_ras_maze as hrm
     import am_oracle as rof
 
@@ -199,7 +199,7 @@ def cmd_diverge(a):
     """
     import torch
 
-    pod_setup(a.root)
+    setup_paths(a.root)
     import head_rewire_ras_maze as hrm
     import am_oracle as rof
 
@@ -245,7 +245,7 @@ def cmd_arm(a):
     """One (labels, cohort, tap, role, arm, seed): fresh suffix, soft-set BC, 1000-episode closed-loop eval."""
     import torch
 
-    pod_setup(a.root)
+    setup_paths(a.root)
     import head_rewire_ras_maze as hrm
     from gm_geometry.rewire import prepare_tap
     from gm_geometry.rewire.ras import eval_closed_loop, random_frozen_fc, tap_features_from_obs, train_tap_bc
@@ -420,13 +420,13 @@ def cmd_analyze(a):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
-    pod = dict(root=PROCGEN_ROOT, work=Path("work/amoracle/work"))
+    defaults = dict(root=PROCGEN_ROOT, work=Path("work/amoracle/work"))
     for name in ("collect", "merge", "evalgeom", "arm", "launch", "analyze", "diverge"):
         q = sub.add_parser(name)
-        q.add_argument("--root", type=Path, default=pod["root"])
-        q.add_argument("--work", type=Path, default=pod["work"] if name != "analyze" else RESULTS)
+        q.add_argument("--root", type=Path, default=defaults["root"])
+        q.add_argument("--work", type=Path, default=defaults["work"] if name != "analyze" else RESULTS)
         q.add_argument("--device", default="cuda")
-        q.add_argument("--scratch", type=Path, default=Path("/tmp/amfix"), help="bulk bank (node-local)")
+        q.add_argument("--scratch", type=Path, default=Path("/tmp/amfix"), help="bulk bank (large, temporary)")
         if name in ("collect", "merge", "evalgeom", "arm", "diverge"):
             q.add_argument("--cohort", choices=list(COHORTS), required=True)
         if name == "collect":

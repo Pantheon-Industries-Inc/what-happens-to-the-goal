@@ -49,7 +49,7 @@ def digest(u8):
 def env_imports(env, root):
     if env == "am":
         import am_oracle_fix as AF
-        AF.pod_setup(Path(root))
+        AF.setup_paths(Path(root))
         import head_rewire_ras_maze as hrm
         return AF, hrm
     add_procgen_paths(root)

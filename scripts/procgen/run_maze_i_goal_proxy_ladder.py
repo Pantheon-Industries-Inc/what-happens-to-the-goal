@@ -25,10 +25,10 @@ def _first_existing(*cands: Path) -> Path:
 
 ROOT = Path(__file__).resolve().parents[2]
 TRAIN_ROOT = _first_existing(
-    ROOT / "vendored" / "train-procgen-pytorch", ROOT / "external" / "train-procgen-pytorch"
+    ROOT / "external" / "train-procgen-pytorch"
 )
 PROCGEN_AISC = _first_existing(
-    ROOT / "vendored" / "procgenAISC", ROOT / "external" / "procgenAISC"
+    ROOT / "external" / "procgenAISC"
 )
 for p in (
     ROOT / "src",

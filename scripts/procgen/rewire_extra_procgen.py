@@ -53,7 +53,7 @@ def imports(env, root):
     root = Path(root)
     if env == "am":
         import am_oracle_fix as AF
-        AF.pod_setup(root)
+        AF.setup_paths(root)
         import head_rewire_ras_maze as hrm
         return dict(AF=AF, hrm=hrm)
     add_procgen_paths(root)
