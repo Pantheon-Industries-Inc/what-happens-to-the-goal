@@ -359,7 +359,7 @@ def summarize(out: Path, n_mc_note: str) -> dict:
              "(J = ∂logits/∂h, corrected Jacobian). Per seed: median over states. Cell: mean ± SD across the 3 seed "
              "medians (SD ddof = 1, n = 3); scientific notation below 0.01. Maze/Coin: only states whose Q matches the production row of job 28694 (paper population) are used. Ratio = per-seed median over states of "
              "KL/(½t²Q), then mean ± SD across seeds. frac>1 = mean fraction of states with KL(1) > ½Q. "
-             f"t = 0 is identically 0 for both. {n_mc_note} Producer: scripts/fisher_finite_kl_calibration.py.", "",
+             f"t = 0 is identically 0 for both. {n_mc_note} Producer: scripts/procgen/fisher_finite_kl_calibration.py.", "",
              "| env | edit | tap | cohort | n/seed | " + " | ".join(f"KL t={t:g}" for t in t_show) + " | "
              + " | ".join(f"½t²Q t={t:g}" for t in t_show) + " | ratio t=0.5 | ratio t=1 | frac>1 (t=1) |",
              "|" + "---|" * (5 + 2 * len(t_show) + 3)]

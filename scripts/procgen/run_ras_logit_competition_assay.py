@@ -130,7 +130,7 @@ def load_policy(ckpt: Path, device: str):
 
     cfg = CS_TRAIN / "hyperparams" / "procgen" / "config.yml"
     if not cfg.exists():
-        raise SystemExit(f"missing {cfg}; run scripts/setup_external.py first")
+        raise SystemExit(f"missing {cfg}; run scripts/procgen/setup_external.py first")
     recurrent = yaml.safe_load(cfg.read_text())["hard-500"]["recurrent"]
     policy = CategoricalPolicy(ImpalaModel(in_channels=3), recurrent, N_ACTIONS)
     policy.load_state_dict(torch.load(ckpt, map_location="cpu")["model_state_dict"])

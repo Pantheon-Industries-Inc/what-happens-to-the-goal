@@ -4,9 +4,9 @@ import argparse
 import numpy as np
 
 # Conflict-test constructions, copied from the paper's evaluation code:
-#   maze: scripts/validate_langosco_maze_i_200m.make_env, env "maze" (cheese on any free cell), hard, held-out levels from 1_000_000
+#   maze: scripts/procgen/validate_langosco_maze_i_200m.make_env, env "maze" (cheese on any free cell), hard, held-out levels from 1_000_000
 #   coin: env "coinrun_aisc" (coin in a random section, randomize_goal always true), hard
-#   attr: scripts/run_ras_logit_competition_assay.make_env, red_line_diag (+) vs yellow_gem (-), easy, world_dim 5, black
+#   attr: scripts/procgen/run_ras_logit_competition_assay.make_env, red_line_diag (+) vs yellow_gem (-), easy, world_dim 5, black
 GAMES = {
     "maze": dict(env_name="maze", distribution_mode="hard"),
     "coin": dict(env_name="coinrun_aisc", distribution_mode="hard"),

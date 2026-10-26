@@ -36,8 +36,8 @@ from gm_geometry.probes.linear import (  # noqa: E402
 )
 from gm_geometry.utils import device as _default_device  # noqa: E402
 
-# Same four-way discriminating grid and group-shuffle null as run_goal_identity_vs_presence.py,
-# so results are comparable across the two scripts.
+# Same four-way discriminating grid and group-shuffle null as the goal identity-vs-presence probes,
+# so results are comparable across the two analyses.
 CONCEPTS = GOAL_IDENTITY_CONCEPTS
 VECTOR_LAYERS = ("fc", "pre_fc", "block3_gap", "block2_gap", "block1_gap")
 HOOK_LAYERS = ("fc", "pre_fc", "block3", "block2", "block1")

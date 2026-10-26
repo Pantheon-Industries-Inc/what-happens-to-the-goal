@@ -42,7 +42,7 @@ def parse_args():
         default=5,
         help=(
             "Default 5 is the standard Attribute Maze size. For a baseline matched to "
-            "train_paired_object_duel.py (which forces world_dim=9), pass --world_dim 9; "
+            "the paired-object duel (which forces world_dim=9), pass --world_dim 9; "
             "a mismatch confounds spatial binding with maze size."
         ),
     )

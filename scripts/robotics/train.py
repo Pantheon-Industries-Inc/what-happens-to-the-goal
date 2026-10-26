@@ -28,7 +28,7 @@ def main():
     p.add_argument("--total-timesteps", type=int, required=True)
     p.add_argument("--tag", default=None, help="run directory prefix (default: main, or arch_<arch>)")
     p.add_argument("--arch", choices=["cnn", "lstm", "vit", "vit_relu"], default=None,
-                   help="architecture ablation (scripts/ppo_rgb_gm_arch.py); default: the paper's CNN trainer")
+                   help="architecture ablation (src/gm_robotics/ppo_rgb_gm_arch.py); default: the paper's CNN trainer")
     p.add_argument("--out-root", default=os.environ.get("GM_ROBOTICS_CKPTS", str(ROOT / "checkpoints")))
     p.add_argument("--retries", type=int, default=5)
     a, extra = p.parse_known_args()

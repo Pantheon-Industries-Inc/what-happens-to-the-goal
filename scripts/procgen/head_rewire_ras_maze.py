@@ -270,7 +270,7 @@ def eval_ras_pref_goal(policy, device: str, *, n_frames: int = 150, use_backgrou
     """Bearing-based line preference at choice frames; a secondary check only.
 
     The bearing heuristic agrees poorly with the greedy action in walled mazes (below chance), so the main
-    recoverability measure is the episode-outcome trap preference from score_ras_trap_preference.py.
+    recoverability measure is the episode-outcome trap preference (gm_geometry.rewire.ras.eval_trap_preference).
     """
     _ensure_cs_paths()
     from gm_geometry.probes.choice_point import (  # noqa: E402

@@ -129,7 +129,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--robot-root", type=Path, default=ROBOTICS_ROOT)
     ap.add_argument("--trace-dir", type=Path, default=TABLES / "arm_traces_n500",
-                    help="per-checkpoint npz from arm_traces.py (eval seed 10000, first 250 conflict episodes)")
+                    help="per-checkpoint npz of closed-loop arm traces (eval seed 10000, first 250 conflict episodes)")
     ap.add_argument("--isaac-trace-dir", type=Path,
                     default=ROBOTICS_ROOT / "results/isaac_analysis/closed_loop_fixed/trace",
                     help="WalkToFlag traces with settled resets, first 128 conflict start states")

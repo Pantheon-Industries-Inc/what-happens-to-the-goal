@@ -56,7 +56,7 @@ def main():
     a, extra = p.parse_known_args()
     cmd, cwd = command(a)
     if not cwd.exists():
-        sys.exit(f"{cwd} not found; run scripts/setup_external.py first")
+        sys.exit(f"{cwd} not found; run scripts/procgen/setup_external.py first")
     # Unrecognised flags (e.g. --use_wandb) go to the upstream trainer; checkpoints land in <cwd>/logs/train/.
     subprocess.run([sys.executable, "-u", *cmd, *extra], cwd=cwd, check=True)
 

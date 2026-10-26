@@ -53,7 +53,7 @@ def probs(pol, chw):
 
 
 def harvest(args) -> None:
-    """Harvest the shared bank exactly as maze_edit_action_groups.py and keep each frame's env state."""
+    """Harvest the shared bank exactly as the maze edit-action-groups run (--groups) and keep each frame's env state."""
     import torch
     use_prebuilt_procgen()
     import run_maze_fisher_decision_fork as fork
