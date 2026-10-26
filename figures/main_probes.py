@@ -5,9 +5,9 @@ import argparse
 import json
 from pathlib import Path
 
-import probes_panels as v2  # noqa: E402
-import probes_styled as v4  # noqa: E402
-from app_procgen_probes import band, load_decorrelated  # noqa: E402
+import probes_panels
+import probes_styled
+from app_procgen_probes import band, load_decorrelated
 
 from paths import OUT_DIR, TABLES
 
@@ -25,20 +25,20 @@ def frozen_series(panel: dict) -> dict:
 
 def build_panels(a) -> list[dict]:
     dc = load_decorrelated(a.decorrelated)
-    rob = v2.load_robot(a.robot, a.robot_probe)
-    rob_s = {c: [band(rob["cohorts"][c][k]) for k in v2.ROBOT_SITES] for c in ("GM", "Non-GM", "init")}
+    rob = probes_panels.load_robot(a.robot, a.robot_probe)
+    rob_s = {c: [band(rob["cohorts"][c][k]) for k in probes_panels.ROBOT_SITES] for c in ("GM", "Non-GM", "init")}
     # The Attribute Maze panel is drawn from the values probes_styled.py saved, not from its source data
     # (data/probes/goal_identity_loci_v2_rseed_20260925_seeded).
     am = json.loads(a.styled_values.read_text())["panels"]["Attribute Maze"]
     return [
-        dict(env="Maze", sub="cheese bearing, decorrelated", metric="AUC", x=v2.PROCGEN_X, ticks=v2.PROCGEN_TICKS,
+        dict(env="Maze", sub="cheese bearing, decorrelated", metric="AUC", x=probes_panels.PROCGEN_X, ticks=probes_panels.PROCGEN_TICKS,
              s=decorrelated_series(dc[("maze", "balanced")]), ctrl=dc[("ctrl", "maze", "balanced")]),
-        dict(env="PushToMarker", sub="marker position", metric="R²", x=v2.ROBOT_X, ticks=v2.ROBOT_TICKS,
+        dict(env="PushToMarker", sub="marker position", metric="R²", x=probes_panels.ROBOT_X, ticks=probes_panels.ROBOT_TICKS,
              s=rob_s, ctrl=rob["ctrl"]),
-        dict(env="Coin", sub="coin bearing, decorrelated", metric="R²", x=v2.PROCGEN_X, ticks=v2.PROCGEN_TICKS,
+        dict(env="Coin", sub="coin bearing, decorrelated", metric="R²", x=probes_panels.PROCGEN_X, ticks=probes_panels.PROCGEN_TICKS,
              s=decorrelated_series(dc[("coin", "progress_agent_xy")]), ctrl=dc[("ctrl", "coin", "progress_agent_xy")],
              hollow={4}),
-        dict(env="Attribute Maze", sub="line as goal", metric="AUC", x=v2.PROCGEN_X, ticks=v2.PROCGEN_TICKS,
+        dict(env="Attribute Maze", sub="line as goal", metric="AUC", x=probes_panels.PROCGEN_X, ticks=probes_panels.PROCGEN_TICKS,
              s=frozen_series(am), ctrl=None),
     ]
 
@@ -46,7 +46,7 @@ def build_panels(a) -> list[dict]:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--decorrelated", type=Path, default=TABLES / "procgen_bearing_decorrelated/summary.csv")
-    ap.add_argument("--robot", type=Path, default=v2.ROBOT_CSV, help="robotics code probe_audit PTM_per_seed.csv")
+    ap.add_argument("--robot", type=Path, default=probes_panels.ROBOT_CSV, help="robotics code probe_audit PTM_per_seed.csv")
     ap.add_argument("--robot-probe", default="ridge_sel")
     ap.add_argument("--styled-values", type=Path, default=TABLES / "probes_styled_values.json")
     ap.add_argument("--font-size", type=float, default=7.0)
@@ -58,10 +58,10 @@ def main() -> None:
     ap.add_argument("--out-name", default="fig_main_probes")
     ap.add_argument("--values-out", type=Path, default=TABLES / "main_probes_values.json")
     args = ap.parse_args()
-    v2.fs.style()
-    v4.set_font_size(args.font_size)
+    probes_panels.fs.style()
+    probes_styled.set_font_size(args.font_size)
     panels = build_panels(args)
-    info = v4.render(panels, args.out_dir / args.out_name, args.height, (-0.25, 4.25), args.top_margin,
+    info = probes_styled.render(panels, args.out_dir / args.out_name, args.height, (-0.25, 4.25), args.top_margin,
                      args.bottom_margin, args.legend_y)
     rec = {P["env"]: {"probe": P["sub"], "metric": P["metric"], "sites": P["ticks"], "control": P["ctrl"],
                       **info[P["env"]],
@@ -71,7 +71,7 @@ def main() -> None:
                                            "sources": {"Maze": f"{args.decorrelated} env=maze subset=balanced",
                                                        "Coin": f"{args.decorrelated} env=coin subset=progress_agent_xy",
                                                        "PushToMarker": str(args.robot),
-                                                       "Attribute Maze": f"{args.styled_values} (unchanged from v4)"},
+                                                       "Attribute Maze": f"{args.styled_values} (probes_styled values)"},
                                            "panels": rec}, indent=1))
     print("wrote", args.values_out)
 

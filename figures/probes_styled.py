@@ -12,9 +12,9 @@ from matplotlib.patches import Patch
 from matplotlib.text import Text
 from matplotlib.ticker import FuncFormatter
 
-import probes_panels as v2  # noqa: E402
-from probes_panels import COH, CTRL_LS, INIT_LS, PAL, fs  # noqa: E402
-from probes_bands import R2_LIM, auc_of  # noqa: E402
+import probes_panels
+from probes_panels import COH, CTRL_LS, INIT_LS, PAL, fs
+from probes_bands import R2_LIM, auc_of
 
 from paths import OUT_DIR, TABLES
 
@@ -152,8 +152,8 @@ def render(panels: list[dict], out_stem: Path, h_in: float, xlim: tuple[float, f
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--data", type=Path, default=v2.DATA, help="gm-geometry data/probes root (Procgen panels)")
-    ap.add_argument("--robot", type=Path, default=v2.ROBOT_CSV, help="robotics code probe_audit PTM_per_seed.csv")
+    ap.add_argument("--data", type=Path, default=probes_panels.DATA, help="gm-geometry data/probes root (Procgen panels)")
+    ap.add_argument("--robot", type=Path, default=probes_panels.ROBOT_CSV, help="robotics code probe_audit PTM_per_seed.csv")
     ap.add_argument("--robot-probe", default="ridge_sel", help="probe_audit probe column (ridge_sel = paper default)")
     ap.add_argument("--font-size", type=float, default=BASE_FS,
                     help="ticks, axis labels, legend (pt); titles are 0.5 pt larger")
@@ -168,7 +168,7 @@ def main() -> None:
     args = ap.parse_args()
     fs.style()
     set_font_size(args.font_size)
-    panels = v2.build_panels(args)
+    panels = probes_panels.build_panels(args)
     h_in = args.height or H_IN + (0.27 + 0.40) * (args.font_size / BASE_FS - 1)
     info = render(panels, args.out_dir / args.out_name, h_in, (-0.25, 4.25), args.top_margin, args.bottom_margin,
                   args.legend_y)

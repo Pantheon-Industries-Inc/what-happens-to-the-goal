@@ -12,9 +12,9 @@ import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-import probes_styled as v4  # noqa: E402
-from probes_base import band  # noqa: E402
-from probes_panels import COH, CTRL_LS, INIT_LS, PAL, fs  # noqa: E402
+import probes_styled
+from probes_base import band
+from probes_panels import COH, CTRL_LS, INIT_LS, PAL, fs
 
 from paths import OUT_DIR, ROBOTICS_ROOT, TABLES
 
@@ -120,53 +120,53 @@ def panel(env: str, concept: str, probe: str) -> dict:
 def draw(ax, P: dict, floor: float) -> None:
     lim = (-np.inf, 1.0)
     ax.axhline(0.0, ls="-", color="#CFCFCF", lw=0.7, zorder=0.5)
-    v4.draw_series(ax, P["x"], P["s"]["init"], PAL["init"], INIT_LS, lim, init=True, band_alpha=0.14)
+    probes_styled.draw_series(ax, P["x"], P["s"]["init"], PAL["init"], INIT_LS, lim, init=True, band_alpha=0.14)
     for c, col in COH.items():
-        v4.draw_series(ax, P["x"], P["s"][c], col, "-", lim)
+        probes_styled.draw_series(ax, P["x"], P["s"][c], col, "-", lim)
     ax.axhline(P["ctrl"], ls=CTRL_LS, color=PAL["null"], lw=0.9, zorder=2.5)
     # No plotted mean is negative (lowest 0.063, LocationReach GM h_fc), so the floor sits just below 0 and only
     # the lower edge of a few 95% bands is clipped.
-    ax.set_ylim(floor, v4.R2_LIM[1])
-    ax.set_yticks(v4.R2_MAJOR)
-    ax.yaxis.set_major_formatter(v4.FuncFormatter(v4.short_num))
-    ax.set_ylabel("R²", fontsize=v4.FS_LAB, labelpad=1)
+    ax.set_ylim(floor, probes_styled.R2_LIM[1])
+    ax.set_yticks(probes_styled.R2_MAJOR)
+    ax.yaxis.set_major_formatter(probes_styled.FuncFormatter(probes_styled.short_num))
+    ax.set_ylabel("R²", fontsize=probes_styled.FS_LAB, labelpad=1)
     ax.set_xticks(P["x"], P["ticks"])
     ax.set_xlim(-0.35, 4.35)
-    ax.tick_params(labelsize=v4.FS_TICK, length=2, width=fs.LW_AX, pad=1.2)
+    ax.tick_params(labelsize=probes_styled.FS_TICK, length=2, width=fs.LW_AX, pad=1.2)
     ax.tick_params(axis="x", pad=0.8)
 
 
 def label(ax, P: dict, letter: str) -> None:
     ax.annotate(P["sub"], xy=(0.5, 1), xycoords="axes fraction", xytext=(0, 2.5), textcoords="offset points",
-                ha="center", va="bottom", fontsize=v4.FS_SUB, color=PAL["ink"])
+                ha="center", va="bottom", fontsize=probes_styled.FS_SUB, color=PAL["ink"])
     ax.annotate(f"$\\mathbf{{({letter})}}$ {P['env']}", xy=(0.5, 1), xycoords="axes fraction",
-                xytext=(0, 2.5 + v4.FS_SUB * 1.25), textcoords="offset points", ha="center", va="bottom",
-                fontsize=v4.FS_TITLE, color=PAL["ink"])
+                xytext=(0, 2.5 + probes_styled.FS_SUB * 1.25), textcoords="offset points", ha="center", va="bottom",
+                fontsize=probes_styled.FS_TITLE, color=PAL["ink"])
 
 
 def render(panels: list[dict], out_stem: Path, h_in: float, floor: float) -> None:
     """2 x 4 grid, goal panels before the proxy panel of the same task; legend in one row underneath."""
     W = fs.W_IN
     fig, axes = plt.subplots(2, 4, figsize=(W, h_in))
-    k = v4.FS_LAB / v4.BASE_FS
+    k = probes_styled.FS_LAB / probes_styled.BASE_FS
     fig.subplots_adjust(left=0.27 * k / W, right=1 - 0.03 / W, top=1 - 0.27 * k / h_in, bottom=0.40 * k / h_in,
                         wspace=0.30 * k, hspace=0.55 * k)
     for i, (ax, P) in enumerate(zip(axes.flat, panels)):
         draw(ax, P, floor)
         label(ax, P, "abcdefgh"[i])
     g = PAL["mute"]
-    handles = [Line2D([], [], color=COH["GM"], lw=fs.LW_DATA, marker="o", ms=v4.MS, mec="white", mew=0.35),
-               Line2D([], [], color=COH["Non-GM"], lw=fs.LW_DATA, marker="o", ms=v4.MS, mec="white", mew=0.35),
-               Line2D([], [], color=PAL["init"], lw=v4.LW_INIT, ls=INIT_LS, marker="o", ms=v4.MS_INIT, mfc="white",
+    handles = [Line2D([], [], color=COH["GM"], lw=fs.LW_DATA, marker="o", ms=probes_styled.MS, mec="white", mew=0.35),
+               Line2D([], [], color=COH["Non-GM"], lw=fs.LW_DATA, marker="o", ms=probes_styled.MS, mec="white", mew=0.35),
+               Line2D([], [], color=PAL["init"], lw=probes_styled.LW_INIT, ls=INIT_LS, marker="o", ms=probes_styled.MS_INIT, mfc="white",
                       mec=PAL["init"], mew=0.7),
                Line2D([], [], color=PAL["null"], lw=0.9, ls=CTRL_LS),
-               (Patch(color=g, alpha=0.3, lw=0), Line2D([], [], color=g, lw=fs.LW_DATA, marker="o", ms=v4.MS,
+               (Patch(color=g, alpha=0.3, lw=0), Line2D([], [], color=g, lw=fs.LW_DATA, marker="o", ms=probes_styled.MS,
                                                         mec="white", mew=0.35))]
     labels = ["GM", "Non-GM", "random init", "pixels", fs.CI_LABEL]
     fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.02 / h_in), ncol=len(handles),
-               frameon=False, fontsize=v4.FS_LEG, handlelength=2.0, handleheight=0.6, handletextpad=0.35,
+               frameon=False, fontsize=probes_styled.FS_LEG, handlelength=2.0, handleheight=0.6, handletextpad=0.35,
                columnspacing=1.1, borderaxespad=0, borderpad=0)
-    v4.check_layout(fig)
+    probes_styled.check_layout(fig)
     for ext in ("png", "pdf"):
         fig.savefig(out_stem.with_suffix(f".{ext}"), dpi=300)
     plt.close(fig)
@@ -204,7 +204,7 @@ def main() -> None:
     ap.add_argument("--table-out", type=Path, default=TABLES / "table_values_app_robot.json")
     args = ap.parse_args()
     fs.style()
-    v4.set_font_size(args.font_size)
+    probes_styled.set_font_size(args.font_size)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     panels = []
     for e, c in FIG_ORDER:

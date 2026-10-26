@@ -10,8 +10,8 @@ import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-import probes_panels as v2  # noqa: E402
-from probes_panels import COH, CTRL_LS, INIT_LS, PAL, check_layout, control_label, fs  # noqa: E402
+import probes_panels
+from probes_panels import COH, CTRL_LS, INIT_LS, PAL, check_layout, control_label, fs
 
 from paths import OUT_DIR, TABLES
 
@@ -87,7 +87,7 @@ def draw_panel(ax, P: dict, letter: str, xlim: tuple[float, float], letter_dx: f
 
 
 def render(panels: list[dict], out_stem: Path, h_in: float, xlim: tuple[float, float]) -> dict:
-    W = v2.W_IN
+    W = probes_panels.W_IN
     fig, axes = plt.subplots(1, len(panels), figsize=(W, h_in))
     fig.subplots_adjust(left=0.40 / W, right=1 - 0.04 / W, top=1 - 0.33 / h_in, bottom=0.58 / h_in, wspace=0.48)
     info = {}
@@ -113,19 +113,19 @@ def render(panels: list[dict], out_stem: Path, h_in: float, xlim: tuple[float, f
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--variant", choices=["a", "b"], default="a", help="a: all sites, b: h_pre and h_fc only")
-    ap.add_argument("--data", type=Path, default=v2.DATA, help="gm-geometry data/probes root (Procgen panels)")
-    ap.add_argument("--robot", type=Path, default=v2.ROBOT_CSV, help="robotics code probe_audit PTM_per_seed.csv")
+    ap.add_argument("--data", type=Path, default=probes_panels.DATA, help="gm-geometry data/probes root (Procgen panels)")
+    ap.add_argument("--robot", type=Path, default=probes_panels.ROBOT_CSV, help="robotics code probe_audit PTM_per_seed.csv")
     ap.add_argument("--robot-probe", default="ridge_sel", help="probe_audit probe column (ridge_sel = paper default)")
-    ap.add_argument("--height", type=float, default=v2.H_IN)
+    ap.add_argument("--height", type=float, default=probes_panels.H_IN)
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
     ap.add_argument("--out-name", default=None, help="default fig_main_probes_v3<variant>")
     ap.add_argument("--values-out", type=Path, default=None, help="default plotted_values_v3<variant>.json here")
     args = ap.parse_args()
     name = args.out_name or f"fig_main_probes_v3{args.variant}"
     values_out = args.values_out or TABLES / f"probes_bands_{args.variant}_values.json"
-    fs.FS_TICK = fs.FS_LEG = fs.FS_SUB = max(fs.FS_SUB, v2.FS_MIN)
+    fs.FS_TICK = fs.FS_LEG = fs.FS_SUB = max(fs.FS_SUB, probes_panels.FS_MIN)
     fs.style()
-    panels = v2.build_panels(args)
+    panels = probes_panels.build_panels(args)
     if args.variant == "b":
         panels, xlim = only_pre_fc(panels), (-0.35, 1.35)
     else:

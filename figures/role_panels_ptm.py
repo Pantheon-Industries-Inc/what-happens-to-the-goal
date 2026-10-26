@@ -9,12 +9,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-import style as fs  # noqa: E402
-from style import MS, REF, SEED, W_IN  # noqa: E402
-import role_panels as v6  # noqa: E402
-from role_base import ci_half  # noqa: E402
-from role_panels import COL, am_limits, load_coin, load_maze  # noqa: E402
-from role_panels_styled import FS_MIN, am_panel, check_layout, handles, maze_panel  # noqa: E402
+import style as fs
+from style import MS, REF, SEED, W_IN
+import role_panels
+from role_base import ci_half
+from role_panels import COL, am_limits, load_coin, load_maze
+from role_panels_styled import FS_MIN, am_panel, check_layout, handles, maze_panel
 
 from paths import DATA_ROOT, OUT_DIR, TABLES
 
@@ -52,13 +52,13 @@ def main() -> None:
     # The role_panels loaders read module-level paths, so repoint them at the chosen data root.
     rel = lambda p: args.data_root / p.relative_to(DATA_ROOT / "probes")
     for k in ("DETOUR_JSON", "NEW_DIR", "OFF_DIR", "COIN_JSON", "AM_JSON"):
-        setattr(v6, k, rel(getattr(v6, k)))
+        setattr(role_panels, k, rel(getattr(role_panels, k)))
 
     fs.FS_TICK = fs.FS_LEG = fs.FS_SUB = max(fs.FS_SUB, FS_MIN)
     fs.style()
     maze, coin, ptm = load_maze(), load_coin(), load_ptm()
     maze = {k: v for k, v in maze.items() if k[0] != "Off-screen"}
-    res = json.loads(v6.AM_JSON.read_text())["results"]
+    res = json.loads(role_panels.AM_JSON.read_text())["results"]
     xlim, ylim = am_limits(res)
 
     w, h = W_IN, args.height
