@@ -505,8 +505,8 @@ def add_bank_args(ap: argparse.ArgumentParser, *, default_role: str | None = Non
 
 
 LEGACY_HARVEST_WARNING = ("LEGACY HARVEST: conflict states were found by this script's own localizer, not the "
-                          "canonical engine-validated bank. Earlier audits found two such localizers wrong "
-                          "(forensic_E_provenance.md). Do not use these numbers as results.")
+                          "canonical engine-validated bank. Two such localizers were found to be wrong. "
+                          "Do not use these numbers as results.")
 
 
 def check_bank_args(args) -> bool:

@@ -193,7 +193,7 @@ def main() -> None:
     ras_bank_io.add_bank_args(ap)
     args = ap.parse_args()
     if args.allow_legacy_harvest:
-        ap.error("the legacy harvest / --fresh-calib path was removed (y-up vs image flip scored North with DOWN)")
+        ap.error("this assay has no self-harvest; pass --bank-json/--bank-split/--split-role")
     ras_bank_io.check_bank_args(args)
     if args.edit_set == "swap":
         for e, objs in edit_objs("swap").items():

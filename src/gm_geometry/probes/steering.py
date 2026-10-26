@@ -4,10 +4,7 @@ from __future__ import annotations
 
 from typing import Callable
 
-try:
-    from typing import Literal
-except ImportError:  # Python < 3.8 (procgen env)
-    from typing_extensions import Literal
+from typing import Literal
 
 import numpy as np
 import torch

@@ -14,9 +14,8 @@ from matplotlib.patches import Circle, FancyArrowPatch, Polygon
 from PIL import Image
 
 
-# ---------------------------------------------------------------------------
-# Every number on the figure, with the paper table or appendix section it comes from.
-# ---------------------------------------------------------------------------
+# Every number on the figure, transcribed from the paper table or appendix section named in each group;
+# the figure does not recompute them from results.
 N = {
     # -- h_pre station: linear probe availability (app:probes) --------------
     # Maze counterfactual cheese presence AUC at h_pre, GM vs Non-GM.
@@ -31,29 +30,29 @@ N = {
     "attr_probe_line_role_dauc_nongm": 0.126,
     "attr_probe_yellow_role_dauc_gm": 0.279,
     # -- h_fc station: world-edit Fisher sensitivity Q (tab:fisher-decomposition)
-    "maze_q_hfc_gm": 0.001,  # l.3135
-    "maze_q_hfc_nongm": 1.689,  # l.3141
-    "coin_q_hfc_gm": 0.021,  # l.3177
-    "coin_q_hfc_nongm": 0.339,  # l.3183
-    "attr_q_hfc_shape_gm": 1.097,  # l.3239
-    "attr_q_hfc_shape_nongm": 3.569,  # l.3245
-    "attr_q_hfc_colour_gm": 2.126,  # l.3259
+    "maze_q_hfc_gm": 0.001,
+    "maze_q_hfc_nongm": 1.689,
+    "coin_q_hfc_gm": 0.021,
+    "coin_q_hfc_nongm": 0.339,
+    "attr_q_hfc_shape_gm": 1.097,
+    "attr_q_hfc_shape_nongm": 3.569,
+    "attr_q_hfc_colour_gm": 2.126,
     # Within-state Fisher cosine between shape and colour swaps, GM black, h_fc
     # (tab:attribute-within-state-cue-geometry; -0.942 at h_pre).
     "attr_cosF_hfc": -0.919,
     # -- steering at h_fc, beta = 1, GM intended-goal reach (tab:steering-local)
-    "maze_steer_base": 0.000,  # l.4666
+    "maze_steer_base": 0.000,
     "maze_steer_corr": 0.000,  # 0 of 48 states
-    "maze_steer_n": 48,  # l.4605
-    "coin_steer_base": 0.362,  # l.4671
-    "coin_steer_corr": 0.382,  # l.4671
+    "maze_steer_n": 48,
+    "coin_steer_base": 0.362,
+    "coin_steer_corr": 0.382,
     "attr_steer_base": 0.160,  # black
     "attr_steer_corr": 0.953,  # black
     # -- rewiring, GM reach and sampled floor, teacher targets (tab:rewire-main)
-    "maze_rw_pre_gm": 0.089, "maze_rw_pre_floor": 0.244, "maze_rw_pre_nongm": 0.277,  # l.5301-5310
-    "maze_rw_fc_gm": 0.048, "maze_rw_fc_floor": 0.242, "maze_rw_fc_nongm": 0.222,  # l.5301-5310
-    "coin_rw_pre_gm": 0.843, "coin_rw_pre_floor": 0.626, "coin_rw_pre_nongm": 0.888,  # l.5288-5297
-    "coin_rw_fc_gm": 0.666, "coin_rw_fc_floor": 0.630, "coin_rw_fc_nongm": 0.881,  # l.5288-5297
+    "maze_rw_pre_gm": 0.089, "maze_rw_pre_floor": 0.244, "maze_rw_pre_nongm": 0.277,
+    "maze_rw_fc_gm": 0.048, "maze_rw_fc_floor": 0.242, "maze_rw_fc_nongm": 0.222,
+    "coin_rw_pre_gm": 0.843, "coin_rw_pre_floor": 0.626, "coin_rw_pre_nongm": 0.888,
+    "coin_rw_fc_gm": 0.666, "coin_rw_fc_floor": 0.630, "coin_rw_fc_nongm": 0.881,
     "attr_rw_pre_gm": 0.689, "attr_rw_pre_floor": 0.451, "attr_rw_pre_nongm": 0.684,  # black
     "attr_rw_fc_gm": 0.273, "attr_rw_fc_floor": 0.420, "attr_rw_fc_nongm": 0.653,  # black
 }

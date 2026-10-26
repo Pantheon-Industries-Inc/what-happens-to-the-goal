@@ -1,4 +1,4 @@
-"""Deprecated alias of ``gm_geometry.integrations.colour_shape`` plus VecEnv wrapper-unwrapping helpers."""
+"""VecEnv wrapper-unwrapping helpers, plus re-exports of ``gm_geometry.integrations.colour_shape``."""
 
 from __future__ import annotations
 
