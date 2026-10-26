@@ -33,9 +33,7 @@ def action_grid_deltas() -> dict[int, tuple[int, int]]:
 ACTION_DELTAS = action_grid_deltas()
 
 
-# --------------------------------------------------------------------------------------
 # pure graph logic (no env, unit-testable)
-# --------------------------------------------------------------------------------------
 
 def bfs_distances(walkable: set[tuple[int, int]], target: tuple[int, int]) -> dict[tuple[int, int], int]:
     """Single-source BFS distance from `target` over the 4-connected walkable set."""
@@ -113,9 +111,7 @@ def set_accuracy(logits, targets):
     return (targets[torch.arange(len(pred), device=targets.device), pred] > 0).float().mean()
 
 
-# --------------------------------------------------------------------------------------
 # env access
-# --------------------------------------------------------------------------------------
 
 def _unwrap(env):
     cur, seen = env, set()
@@ -194,7 +190,6 @@ def _greedy_action(policy, obs, device: str, greedy: bool, rng) -> int:
         return int(probs.argmax())
     probs = probs / probs.sum()
     return int(rng.choice(len(probs), p=probs))
-
 
 
 def _new_oracle_stats() -> dict:
@@ -489,9 +484,7 @@ def collect_balanced_oracle_obs_bank(
     return {"n_frames": filled, "per_driver": per_driver, "oracle_stats": stats}
 
 
-# --------------------------------------------------------------------------------------
 # soft-target BC (labels are sets, so loss and accuracy differ from the hard-label trainers)
-# --------------------------------------------------------------------------------------
 
 def _soft_val_split(n: int, groups, rng):
     """Held-out index split, grouped by `groups` (level ids) when given, since consecutive frames are near-duplicates."""

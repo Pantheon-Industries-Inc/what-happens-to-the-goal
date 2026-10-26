@@ -338,9 +338,7 @@ def bootstrap_pref_ci(
     }
 
 
-# ---------------------------------------------------------------------------
 # Direction triangulation (ridge vs contrastive vs readout)
-# ---------------------------------------------------------------------------
 
 
 def fit_ridge_directions(

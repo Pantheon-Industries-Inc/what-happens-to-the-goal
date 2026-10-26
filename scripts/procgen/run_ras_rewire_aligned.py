@@ -83,7 +83,7 @@ def _boot_mean_ci(vals, *, n_boot: int = 20_000, seed: int = 0) -> dict:
     return {"mean": float(arr.mean()), "ci95": [float(lo), float(hi)], "n": int(arr.size), "values": arr.tolist()}
 
 
-# ---------------------------------------------------------------- BC state bank
+# BC state bank
 
 
 def _bank_paths(bank: Path, teacher_seeds) -> dict:
@@ -268,7 +268,7 @@ def build_or_load_bank(shared: Path, cohort: dict, args) -> tuple[np.ndarray, di
     return obs, labels, json.loads(paths["meta"].read_text()), (np.load(paths["level"]) if oracle else None)
 
 
-# ---------------------------------------------------------------------- arms
+# arms
 
 
 def _preflight(label: str, policy, *, tap: str, arm: str, feats_shape, n_frames: int, label_kind: str = "hard_argmax") -> dict:
@@ -436,7 +436,7 @@ def run_rewire_arm(
     return _finish(sub, summary, res)
 
 
-# ---------------------------------------------------------------------- main
+# main
 
 
 def main():

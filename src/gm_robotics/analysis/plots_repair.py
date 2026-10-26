@@ -20,8 +20,6 @@ def per_seed(name):
     return pd.read_csv(f) if os.path.exists(f) else None
 
 
-
-
 def tunnel(ax, x, ys, color, ls="-", marker="o", filled=True, label=None):
     m = np.array([ci(y)[0] for y in ys])
     lo = np.array([ci(y)[1] for y in ys])

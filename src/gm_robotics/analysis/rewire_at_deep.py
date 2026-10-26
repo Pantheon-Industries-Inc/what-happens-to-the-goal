@@ -71,7 +71,7 @@ def bc_cfg(n, seed):
     return cfg
 
 
-# ---------------------------------------------------------------- oracle
+# oracle
 
 def oracle_arm_action(qpos, target_xy):
     """Normalised 7-d joint-delta action moving the TCP <= STEP m toward the hover / touch point above target_xy."""
@@ -103,7 +103,7 @@ def oracle_labels(state, target_xy, grip, bs=8192):
     return np.concatenate(out)
 
 
-# ---------------------------------------------------------------- closed-loop eval (T = 100, T = 50 derived from the same path)
+# closed-loop eval (T = 100, T = 50 derived from the same path)
 
 @torch.no_grad()
 def run_eval(env, act_factory, cfg, cond, bs, T):
@@ -273,7 +273,7 @@ def rollout(a):
     env.close()
 
 
-# ---------------------------------------------------------------- BC bank 2 and labels
+# BC bank 2 and labels
 
 def bank_file(i):
     return os.path.join(C.BANKS, "AT_bc_attr.npz" if i == 1 else f"AT_bc_attr{i}.npz")
@@ -376,7 +376,7 @@ def labels(a):
     pd.DataFrame(rows).to_csv(os.path.join(OUT, "AT_teacher_label_geometry.csv"), index=False)
 
 
-# ---------------------------------------------------------------- training variants
+# training variants
 
 def subset_mask(b, subset):
     ep = b["episode"]
@@ -462,7 +462,7 @@ def train(a):
         torch.cuda.empty_cache()
 
 
-# ---------------------------------------------------------------- DAgger
+# DAgger
 
 @torch.no_grad()
 def collect_dagger(env, base, model, teacher, sig_t, cfg, pad, n_real, masked, dev):
@@ -553,7 +553,7 @@ def dagger(a):
     env.close()
 
 
-# ---------------------------------------------------------------- BC fit on a fully held-out bank (bank 2)
+# BC fit on a fully held-out bank (bank 2)
 
 def fit(a):
     """Per-frame teacher-label loss of bank-1 heads on bank 2 (never trained on), split by frame category."""
@@ -613,7 +613,7 @@ def fit(a):
     print("fit done", flush=True)
 
 
-# ---------------------------------------------------------------- probes
+# probes
 
 def ridge_fit(Xtr, Ytr, Xva, Yva, Xte, alphas=(1e-1, 1, 10, 1e2, 1e3, 1e4, 1e5)):
     """Ridge on standardised features, alpha chosen on the validation split; returns test predictions and alpha."""
@@ -743,7 +743,7 @@ def probe(a):
         pd.DataFrame(rows).to_csv(os.path.join(OUT, "probes_goal_proxy.csv"), index=False)
 
 
-# ---------------------------------------------------------------- edit sensitivity of the rewired heads
+# edit sensitivity of the rewired heads
 
 def sens(a):
     """Per-state KL (teacher sigma) and first-order TCP shift toward the edited cue for AT world-edit swaps."""

@@ -39,7 +39,7 @@ def bar(ax, x, v, color, w, dots=True, log=False):
         ax.scatter(np.full(len(v), x), v, s=6, color=P["ink"], lw=0, zorder=3)
 
 
-# ---------------------------------------------------------------- native behaviour
+# native behaviour
 
 def behaviour(eval_glob):
     """Goal / proxy rates per seed from the evaluate_newenvs CSVs (det): each cohort on its training distribution
@@ -85,7 +85,7 @@ def behaviour(eval_glob):
     open(os.path.join(SUMM, "behaviour.md"), "w").write("\n".join(lines) + "\n")
 
 
-# ---------------------------------------------------------------- world edits
+# world edits
 
 EDITS = [("marker_move", "Marker (goal)"), ("marker_to_centre", "Marker to centre"), ("marker_hide", "Marker hidden"),
          ("cube_yaw", "Cube yaw (nuisance)")]
@@ -124,7 +124,7 @@ def worldedit():
     save(fig, "fig_worldedit_PTM")
 
 
-# ---------------------------------------------------------------- probes
+# probes
 
 SITES = ["conv1", "conv2", "conv3", "h_pre", "h_fc", "a_hid"]
 
@@ -163,7 +163,7 @@ def probes():
     save(fig, "fig_probes_PTM")
 
 
-# ---------------------------------------------------------------- steering
+# steering
 
 def steering():
     f = os.path.join(SUMM, "steer_per_seed.csv")
@@ -204,7 +204,7 @@ def steering():
     save(fig, "fig_steer_PTM")
 
 
-# ---------------------------------------------------------------- rewiring
+# rewiring
 
 ARMS = [("native", "native"), ("fc_head", r"head on $h_{fc}$"), ("pre", r"from $h_{pre}$"), ("remix", "random remix"),
         ("untrained", "untrained"), ("pre_masked", r"$h_{pre}$, marker masked")]

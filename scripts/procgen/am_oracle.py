@@ -84,7 +84,7 @@ def intended_distances_fixed(walkable, goal_intended, goal_proxy):
     return bfs_distances(w, goal_intended)
 
 
-# ------------------------------------------------------------------ env access
+# env access
 
 def _find_vecnormalize(env):
     cur, seen = env, set()

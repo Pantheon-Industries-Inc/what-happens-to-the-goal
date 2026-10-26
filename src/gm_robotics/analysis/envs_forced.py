@@ -140,7 +140,7 @@ def make_env(kind, n, render=False):
     return env
 
 
-# ---------------------------------------------------------------- AttributeTable configs and edits
+# AttributeTable configs and edits
 
 AT_HALF, AT_LO, AT_HI, AT_MIN_SEP = 0.03, np.array([-0.15, -0.20]), np.array([0.15, 0.20]), 0.13
 
@@ -213,7 +213,7 @@ def force_at(env, qpos, placement):
     u.forced = f
 
 
-# ---------------------------------------------------------------- LocationReach configs and edits
+# LocationReach configs and edits
 
 LR_GOAL_Z, LR_DIST_MIN, CORNER = 0.06, 0.08, np.array(GOAL_POINT, np.float32)
 
@@ -284,7 +284,7 @@ def force_lr(env, qpos, goal_xyz, dxy):
                     dxy=torch.as_tensor(dxy, device=u.device))
 
 
-# ---------------------------------------------------------------- SortZones configs and edits
+# SortZones configs and edits
 
 SZ = SortZonesEnv
 SZ_PAD_Z = SZ.pad_thick / 2 + 1e-4
@@ -374,7 +374,7 @@ def force_sz(env, qpos, placement):
     u.forced = f
 
 
-# ---------------------------------------------------------------- PushToMarker configs and edits
+# PushToMarker configs and edits
 
 PTM_C = np.array(PTM_ENV.CENTRE, np.float32)
 PTM_MARKER_Z = PTM_ENV.PushToMarkerEnv.marker_thick / 2 + 1e-4
@@ -493,7 +493,7 @@ def ik_tcp(qpos0, target, iters=300, damp=0.05, step=0.5):
     return out, err.numpy()
 
 
-# ---------------------------------------------------------------- TCP kinematics
+# TCP kinematics
 
 _CHAIN = {}
 ROBOT_BASE = np.array([-0.615, 0.0, 0.0], np.float32)

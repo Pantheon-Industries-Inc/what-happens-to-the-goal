@@ -56,7 +56,7 @@ def log_ratio(a, b):
     return r, r * np.exp(-h), r * np.exp(h)
 
 
-# ---------------------------------------------------------------- per-seed long table
+# per-seed long table
 
 def probe_rows(env):
     f = os.path.join(C.RESULTS, "probe_audit", f"{env}_per_seed.csv")
@@ -177,7 +177,7 @@ def summarize(long):
     return pd.DataFrame(rows)
 
 
-# ---------------------------------------------------------------- figures
+# figures
 
 def style(ax):
     for s in ("top", "right"):

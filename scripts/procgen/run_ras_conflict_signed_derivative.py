@@ -44,7 +44,6 @@ from gm_geometry.probes.ras_agent_localization import (  # noqa: E402
 from gm_geometry.probes import ras_bank_io  # noqa: E402
 
 
-
 def unwrap_base(env):
     cur, seen = env, set()
     while cur is not None and id(cur) not in seen:

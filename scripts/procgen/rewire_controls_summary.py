@@ -61,7 +61,7 @@ def jl(p):
     return json.load(open(p))
 
 
-# ------------------------------------------------------------------ per-environment loaders (per-seed arrays)
+# per-environment loaders (per-seed arrays)
 
 def maze():
     """Rebuild of the paper's aligned bank (a_star labels, h_pre): one bank for GM, Non-GM and random trunks."""
@@ -283,7 +283,7 @@ def coin_outcomes():
     return L
 
 
-# ------------------------------------------------------------------ table + verdict
+# table + verdict
 
 def fmt(m, lo=np.nan, hi=np.nan):
     if not np.isfinite(m):

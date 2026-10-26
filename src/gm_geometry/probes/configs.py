@@ -55,9 +55,7 @@ STATE_PROBE_CONCEPTS = {
 
 PUBLISHED_PROBE_SEEDS = ("683", "3561", "7257", "3959", "8038")
 
-# ---------------------------------------------------------------------------
 # Goal-identity four-way discriminating grid
-# ---------------------------------------------------------------------------
 # Shape: line-as-goal / line-as-lure / line-absent so presence ≠ goal-role.
 # Colour: OOD includes yellow as +10 so goal_is_yellow is non-degenerate.
 
@@ -170,9 +168,7 @@ def audit_goal_identity_grids(*, assert_gates: bool = True) -> dict:
     }
 
 
-# ---------------------------------------------------------------------------
 # Matched-difficulty role reversal probe grids
-# ---------------------------------------------------------------------------
 # Primary: colour–colour on fixed shape (gem). Concepts = ``{c}_present``.
 # Fillers (green/yellow/purple/cyan/white) vary presence of the pair colours
 # without putting the held-out OOD pairs in the train grid.

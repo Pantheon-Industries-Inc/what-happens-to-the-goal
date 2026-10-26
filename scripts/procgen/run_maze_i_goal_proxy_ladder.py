@@ -138,7 +138,7 @@ def first_step_action(grid, start, goal):
     return action_from_grid_delta(x1 - x0, y1 - y0), len(path) - 1
 
 
-# ----------------------------- env set_cheese helpers (causal rungs) -----------------------------
+# env set_cheese helpers (causal rungs)
 def _unwrap(env, attr):
     return _unwrap_base(env, attr, on_missing="none")
 
@@ -338,7 +338,7 @@ def capture_corner_geometry(env, lad, a_corner):
     loc0 = _local_open_count(grid0, start)
     deg0 = _start_degree(grid0, start)
 
-    # --- lever: open path to extreme TR ---
+    # lever: open path to extreme TR
     n_tr, opened_tr = carve_path_to(env, tr)
     grid_tr = _read_grid(env, wd)
     reach_tr = _reachable(grid_tr, start)
@@ -348,7 +348,7 @@ def capture_corner_geometry(env, lad, a_corner):
     run_tr = lad.run(ob_tr, capture=LOCI)
     set_state(env, st)
 
-    # --- null: open same # walls toward BL ---
+    # null: open same # walls toward BL
     n_bl, opened_bl = carve_path_to(env, bl, max_walls=max(1, n_tr))
     # If BL path opened fewer walls, open additional BL-adjacent walls not on TR geodesic
     if n_bl < n_tr:
@@ -402,7 +402,7 @@ def capture_corner_geometry(env, lad, a_corner):
     }
 
 
-# ----------------------------- policy wrapper w/ hooks -----------------------------
+# policy wrapper w/ hooks
 class Ladder:
     def __init__(self, policy, device):
         self.policy = policy.to(device).eval()
@@ -513,7 +513,7 @@ class Ladder:
         return g_pol, g_val
 
 
-# ----------------------------- collection -----------------------------
+# collection
 def _hwc01(chw):
     return np.transpose(chw, (1, 2, 0))
 
@@ -791,7 +791,7 @@ def tr_path_balance(frames):
     return out
 
 
-# ----------------------------- probes (mirror Attribute Maze) -----------------------------
+# probes (mirror Attribute Maze)
 def _split(levels):
     uniq = np.sort(np.unique(levels))
     mid = uniq[len(uniq) // 2]
@@ -1177,7 +1177,7 @@ def retarget_gradient(frames, n_bins=5):
     return {"dist_tr": centers, "net_cheese_minus_corner": vals}
 
 
-# ----------------------------- driver -----------------------------
+# driver
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", type=Path, required=True)

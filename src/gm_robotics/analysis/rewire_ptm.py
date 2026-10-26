@@ -25,7 +25,7 @@ SPECS = (("conflict", "standard"), ("conflict", "decoupled"), ("conflict", "noma
          ("ctrlset", "standard"), ("ctrlset", "nomarker"))
 
 
-# ---------------------------------------------------------------- BC bank
+# BC bank
 
 def bc_configs(n):
     """Control-distribution scenes from train-half starts (as rewire_lr: the BC bank never uses the GM distribution)."""
@@ -94,7 +94,7 @@ def build_bank(a):
     print(f"bank: {len(bank['episode'])} frames, {len(np.unique(bank['episode']))} episodes", flush=True)
 
 
-# ---------------------------------------------------------------- training
+# training
 
 def base_agent(cohort, k, dev):
     if cohort == "init":
@@ -171,7 +171,7 @@ def load_policy(cohort, k, arm, dev, rw_seed):
     return model.act
 
 
-# ---------------------------------------------------------------- rollouts
+# rollouts
 
 def eval_scenes(name):
     """conflict: the 512 PTM_worldedit scenes (marker m, cube s on the same ray, m2 = decoupled marker);
@@ -293,7 +293,7 @@ def rollout(a):
     env.close()
 
 
-# ---------------------------------------------------------------- leakage
+# leakage
 
 def leak(a):
     """Scene / start overlap between the BC bank and the eval scenes, and pixel-identical eval start frames."""
@@ -328,7 +328,7 @@ def leak(a):
           flush=True)
 
 
-# ---------------------------------------------------------------- videos
+# videos
 
 def topdown(ax, i, cfg, cond, tcp_t, cube_t, label):
     import matplotlib.patches as mp

@@ -12,7 +12,6 @@ import numpy as np
 import torch
 
 
-
 # The in-repo colour-shape procgen build is x86_64. ATTR_PROCGEN_ROOT points at a native build of the
 # same source. Importing it before any gm_geometry module pins sys.modules["procgen"], since
 # gm_geometry.integrations.colour_shape imports procgen from the in-repo path on import.

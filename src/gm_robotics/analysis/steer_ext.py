@@ -157,7 +157,7 @@ def steer_attr(env_name, agents, bs, out_csv, dev, doses_local, doses_fixed, n_r
     env.close()
 
 
-# ---------------------------------------------------------------- LocationReach state-local steering
+# LocationReach state-local steering
 
 @torch.no_grad()
 def steer_lr_batch(env, agent, dev, arm, beta, rep, goal, seed):

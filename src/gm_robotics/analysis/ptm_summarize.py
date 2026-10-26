@@ -25,7 +25,7 @@ def fmt(vals, nd=3):
     return C.fmt_ci(*ci_row(v), nd) if len(v) > 1 else f"{v[0]:.{nd}f}"
 
 
-# ---------------------------------------------------------------- world edits
+# world edits
 
 WE_COLS = ["KL", "SF", "Q_h_fc", "G_h_fc", "D_F_h_fc", "dnorm2_h_fc", "trF_per_d_h_fc", "Q_h_pre", "G_h_pre", "D_F_h_pre",
            "dnorm2_h_pre", "trF_per_d_h_pre", "calib_t1_h_fc"]
@@ -72,7 +72,7 @@ def worldedit(tag, bank_npz=None, min_frac_visible=0.75):
     return "\n".join(lines) + "\n", ps
 
 
-# ---------------------------------------------------------------- probes
+# probes
 
 def probes():
     f = os.path.join(C.RESULTS, "probes_PTM_per_seed.csv")
@@ -93,7 +93,7 @@ def probes():
     return "\n".join(lines) + "\n"
 
 
-# ---------------------------------------------------------------- steering
+# steering
 
 def steering():
     f = os.path.join(C.RESULTS, "steer_PTM_per_state.csv")
@@ -116,7 +116,7 @@ def steering():
     return "\n".join(lines) + "\n", ps
 
 
-# ---------------------------------------------------------------- rewiring
+# rewiring
 
 def phantom_points(family, scene_m, cube0, rng, K=20, sep=0.08):
     """K phantom goals per episode: 'pool' = other episodes' markers of the same eval set, 'box' = uniform on the

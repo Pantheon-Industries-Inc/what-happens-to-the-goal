@@ -18,9 +18,7 @@ from gm_geometry.probes.fisher_sensitivity import (
     sensitivity_along,
 )
 
-# ---------------------------------------------------------------------------
 # Shared dual-layer (block3 + fc) Fisher scalar scoring.
-# ---------------------------------------------------------------------------
 
 SCALAR_KEYS = [
     "Q_b3",
@@ -147,9 +145,7 @@ score_pair = dual_layer_scalars
 entropy = entropy_of
 
 
-# ---------------------------------------------------------------------------
 # Attribute Maze (maze_colorsobjects_duel) harvest harness.
-# ---------------------------------------------------------------------------
 
 
 def make_env(

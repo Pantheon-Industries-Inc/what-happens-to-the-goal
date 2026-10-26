@@ -158,7 +158,7 @@ def at_first_touch(path, pl):
     return out, tu, tv, du.min(1), dv.min(1)
 
 
-# ---------------------------------------------------------------- BC bank
+# BC bank
 
 def bc_configs(kind, n):
     """Scene configs of the BC bank; even episodes use the GM training distribution (goal and proxy cue on the same
@@ -265,7 +265,7 @@ def build_bank(a):
     print(f"bank {kind}: {len(bank['episode'])} frames, {len(np.unique(bank['episode']))} episodes", flush=True)
 
 
-# ---------------------------------------------------------------- training
+# training
 
 def base_agent(kind, cohort, k, dev):
     if cohort == "init":
@@ -345,7 +345,7 @@ def load_policy(kind, cohort, k, arm, dev, rw_seed):
     return model.act
 
 
-# ---------------------------------------------------------------- rollouts
+# rollouts
 
 def eval_scenes(kind):
     """Held-out conflict scenes: the world-edit bank configs (never in the BC bank, different sampler seed)."""
@@ -461,7 +461,7 @@ def rollout(a):
     env.close()
 
 
-# ---------------------------------------------------------------- videos
+# videos
 
 def topdown(ax, kind, i, cfg, cond, tcp_t, cube_t, label):
     import matplotlib.patches as mp
@@ -538,7 +538,7 @@ def video(a):
     pd.DataFrame(rows).to_csv(fn, mode="a", header=not os.path.exists(fn), index=False)
 
 
-# ---------------------------------------------------------------- leakage
+# leakage
 
 def leak(a):
     """Scene / start overlap between the BC bank and the eval scenes, and pixel-identical eval start frames."""

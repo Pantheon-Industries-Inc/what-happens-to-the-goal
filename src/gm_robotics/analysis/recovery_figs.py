@@ -30,7 +30,7 @@ def fmt(v):
     return f"{m:.3f} [{m - lo:.2f}, {m + hi:.2f}]"
 
 
-# ---------------------------------------------------------------- steering chance controls
+# steering chance controls
 
 ARM_LAB = {("baseline", 0.0): "unsteered", ("local", 1.0): "local +1", ("local", -1.0): "local -1 (reversed)",
            ("local", 0.25): "local +0.25", ("random", 1.0): "random, same norm (3 dirs)",
@@ -134,7 +134,7 @@ def fig_chance(envs):
     save(fig, "fig_recovery_steer_chance")
 
 
-# ---------------------------------------------------------------- dose curves (paper fig_main_sec4_1_dose layout)
+# dose curves (paper fig_main_sec4_1_dose layout)
 
 def tunnel(ax, x, ys, color, ls="-", marker="o", filled=True, label=None):
     st = [ci(y) for y in ys]
@@ -195,7 +195,7 @@ def fig_dose():
     save(fig, "fig_recovery_steer_dose")
 
 
-# ---------------------------------------------------------------- rewiring (paper fig_main_sec4_2 layout)
+# rewiring (paper fig_main_sec4_2 layout)
 
 ARMS_RW = [("native", "native", None), ("untrained", "untrained head", None), ("remix", "remix", "267k"),
            ("fc_head", r"from $h_{fc}$", "267k"), ("pre", r"from $h_{pre}$", "2.6M")]

@@ -71,8 +71,6 @@ def main():
     print(open(os.path.join(SG, "summary.md")).read())
 
 
-
-
 def figure(env="AT"):
     """Goal reach vs signed beta per arm; GM burgundy, Non-GM teal; line style = bank the axis was fit on."""
     import matplotlib

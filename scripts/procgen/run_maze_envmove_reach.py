@@ -244,7 +244,7 @@ def main() -> None:
                         (M._iscalar(M.get_info_maze(env), "cheese_x"),
                          M._iscalar(M.get_info_maze(env), "cheese_y"))) == base_cells
 
-            # --- none arm: paired unedited baseline on the INTENDED cheese ---
+            # none arm: paired unedited baseline on the INTENDED cheese
             if _restore():
                 seed = _seed_for(args.label, level, t, "none")
                 r = roll_arm(lad, env, snap0, (ocx, ocy), args.horizon,
@@ -254,7 +254,7 @@ def main() -> None:
                           "target_cell": [int(ocx), int(ocy)]})
                 res["episodes"].append(r)
 
-            # --- cheese arm: relocate to capture_cheese_donors' chosen cell ---
+            # cheese arm: relocate to capture_cheese_donors' chosen cell
             mc = cc.get("moved_cell")
             if mc is not None and _restore():
                 set_cheese(env, int(mc[0]), int(mc[1]), 1)
@@ -267,7 +267,7 @@ def main() -> None:
                           "target_cell": [int(mc[0]), int(mc[1])]})
                 res["episodes"].append(r)
 
-            # --- corner arm: carve to global TR; Reach stays on the INTENDED cheese ---
+            # corner arm: carve to global TR; Reach stays on the INTENDED cheese
             tr = M._extreme_cell(grid0, "tr")
             if tr is not None and _restore():
                 start = M.get_agent_cell(env)

@@ -48,7 +48,7 @@ def label_of(env, trunk):
     return None if trunk.startswith("rand") else ROSTER[env][cohort_of(trunk)][int(trunk[-1])]
 
 
-# ------------------------------------------------------------------ env glue
+# env glue
 
 def imports(env, root):
     root = Path(root)
@@ -263,7 +263,7 @@ def train(env, policy, params, obs, y, va, tr, keep, device, log_f, masked=False
     return log
 
 
-# ------------------------------------------------------------------ evaluation
+# evaluation
 
 def eval_coin(M, policy, device, cond):
     ev = M["SA"].eval_policy_val(policy, n_levels=COIN_EVAL["n"], start_level=M["SA"].VAL_START, device=device,
@@ -350,7 +350,7 @@ def eval_am(M, policy, device, cond):
 EVAL = {"coin": eval_coin, "maze": eval_maze, "am": eval_am}
 
 
-# ------------------------------------------------------------------ commands
+# commands
 
 def cmd_arm(a):
     """Train (or load) one rewired head, then evaluate it under each requested condition. tap=native skips training."""

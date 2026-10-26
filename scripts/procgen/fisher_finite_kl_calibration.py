@@ -37,7 +37,7 @@ MC_AGENTS = {
 COIN_6051 = "6051_gm_55M.pth"
 
 
-# ----------------------------------------------------------------------------- math
+# math
 
 def log_softmax(z: np.ndarray) -> np.ndarray:
     m = z.max(axis=-1, keepdims=True)
@@ -131,7 +131,7 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         w.writerows(rows)
 
 
-# ----------------------------------------------------------------------------- Attribute Maze
+# Attribute Maze
 
 def score_ras(out: Path) -> dict:
     """Score every geom_swap file; returns max errors of the reconstruction checks."""
@@ -169,7 +169,7 @@ def score_ras(out: Path) -> dict:
     return checks
 
 
-# ----------------------------------------------------------------------------- Maze / Coin
+# Maze / Coin
 
 def load_mc_policy(env: str, agent: str, ckpt_dir: Path, ckpt_root: Path, train_root: Path):
     """ImpalaModel + CategoricalPolicy built as in the scoring scripts, with init draws seeded the same way."""
@@ -267,7 +267,7 @@ def score_mc(env: str, geom: Path, ckpt_dir: Path, ckpt_root: Path, train_root: 
     return checks
 
 
-# ----------------------------------------------------------------------------- summary
+# summary
 
 def fmt(m: float, sd: float) -> str:
     if abs(m) < 0.01 and m != 0:

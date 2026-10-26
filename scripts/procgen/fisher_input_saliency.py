@@ -49,7 +49,7 @@ def use_prebuilt_procgen() -> None:
         pe.build = lambda debug=False, package=False: str(lib)
 
 
-# ----------------------------------------------------------------------------- harvest
+# harvest
 def harvest_maze(args) -> None:
     """Harvest the shared 128-state decision-fork Maze bank (warm GM 1080) and check it against the stored Fisher bank."""
     import torch
@@ -143,7 +143,7 @@ def harvest_coin(args) -> None:
           f"{int(np.sum(rec['pose_match']))} pose-matched", flush=True)
 
 
-# ----------------------------------------------------------------------------- saliency
+# saliency
 def load_net(env: str, label: str, device):
     if env == "maze":
         from run_maze_i_goal_proxy_ladder import load_policy
@@ -276,7 +276,7 @@ def score(args) -> None:
     np.savez_compressed(args.out / "saliency_maps.npz", **maps)
 
 
-# ----------------------------------------------------------------------------- summary + figures
+# summary + figures
 def seed_stats(vals):
     a = np.asarray(vals, float)
     m = float(a.mean())

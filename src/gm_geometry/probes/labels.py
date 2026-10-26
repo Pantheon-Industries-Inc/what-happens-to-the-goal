@@ -56,7 +56,7 @@ def concept_scores_batch(obs_nchw: np.ndarray) -> dict[str, np.ndarray]:
     return {k: np.array([s[k] for s in scores], dtype=np.float32) for k in keys}
 
 
-# ---- Ground-truth (state/config-derived) labels — no pixels, no shared terms ----
+# Ground-truth (state/config-derived) labels — no pixels, no shared terms
 
 YELLOW_COLOURS = {"yellow"}
 

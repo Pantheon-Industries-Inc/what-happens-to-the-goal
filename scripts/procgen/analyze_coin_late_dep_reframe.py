@@ -274,7 +274,7 @@ def main() -> None:
     }
     (OUT / "reframe_summary.json").write_text(json.dumps(summary, indent=2))
 
-    # --- Figure ---
+    # Figure
     # Competence gate is load-bearing: band census uses competent only; plot must show that.
     fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.8))
     ax = axes[0]

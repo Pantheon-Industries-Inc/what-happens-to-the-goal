@@ -89,7 +89,7 @@ def bank_rates(task) -> dict:
     return out
 
 
-# ---------------------------------------------------------------- top-down drawing
+# top-down drawing
 def arm_xy(p):
     """World (x, y) -> plot (y, x) so the robot base (-x) is at the top, as in the policy camera."""
     p = np.asarray(p)
@@ -212,7 +212,7 @@ def topdown(ax, task, i, cohorts, bar=False):
         scale_bar(ax, task)
 
 
-# ---------------------------------------------------------------- policy-camera drawing (AT, SZ, PTM)
+# policy-camera drawing (AT, SZ, PTM)
 class Cam:
     """Fixed 128x128 policy camera of the arm tasks; K and extrinsics saved alongside the saliency frames."""
 
@@ -269,7 +269,7 @@ def camera(ax, cam: Cam, task, i, cohort):
     mark_disagree(ax, task, i, [cohort])
 
 
-# ---------------------------------------------------------------- figure assembly
+# figure assembly
 def col_header(ax, key, y=1.0, pad=2):
     ax.annotate(TASK_LINE[key], xy=(0.5, y), xycoords="axes fraction", xytext=(0, pad), textcoords="offset points",
                 ha="center", va="bottom", fontsize=S.FS_TICK - 1.5, color=PAL["mute"], linespacing=1.05)

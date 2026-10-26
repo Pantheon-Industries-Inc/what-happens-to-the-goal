@@ -116,7 +116,7 @@ class EnvConceptSpec:
         return train, ood
 
 
-# --- Registry ---------------------------------------------------------------
+# Registry
 
 COLOUR_SHAPE_DUEL = EnvConceptSpec(
     env_key="colour_shape_duel",
@@ -173,7 +173,7 @@ def get_spec(env_key: str) -> EnvConceptSpec:
     return REGISTRY[env_key]
 
 
-# --- Seed discovery ---------------------------------------------------------
+# Seed discovery
 # Training runs write into these conventional roots; the collectors write the per-seed npz.
 
 CHECKPOINT_SUBDIR: dict[str, str] = {

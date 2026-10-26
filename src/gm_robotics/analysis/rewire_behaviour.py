@@ -31,7 +31,7 @@ def cos(a, b):
     return np.sum(a * b, -1) / (np.linalg.norm(a, axis=-1) * np.linalg.norm(b, axis=-1) + 1e-9)
 
 
-# ---------------------------------------------------------------- LocationReach (TCP paths, first contact within 50 steps)
+# LocationReach (TCP paths, first contact within 50 steps)
 
 def lr_episodes(seeds):
     rows, curves = [], []
@@ -76,7 +76,7 @@ def lr_episodes(seeds):
     return pd.DataFrame(rows), curves
 
 
-# ---------------------------------------------------------------- PushToMarker (cube + TCP paths, final state at 100 steps)
+# PushToMarker (cube + TCP paths, final state at 100 steps)
 
 def ptm_scenes():
     c = np.load(os.path.join(RES, "rewire_ptm", "conflict_scenes.npz"))
@@ -135,7 +135,7 @@ def ptm_episodes(seeds):
     return pd.DataFrame(rows), curves
 
 
-# ---------------------------------------------------------------- summaries
+# summaries
 
 def tci(x):
     x = np.asarray(x, float)

@@ -28,7 +28,7 @@ DIFF_LABELS = ["<=-3", "-2", "-1", "0", "+1", "+2", ">=+3"]
 D_BINS = {1: "d1", 2: "d2-3", 3: "d2-3", 4: "d4-5", 5: "d4-5", 6: "d6-7", 7: "d6-7"}
 
 
-# ---------------------------------------------------------------- geometry
+# geometry
 
 def bfs(walkable, target):
     dist, q = {target: 0}, deque([target])
@@ -134,7 +134,7 @@ def diff_bin(x):
     return pd.cut(x, DIFF_BINS, labels=DIFF_LABELS).astype(str)
 
 
-# ---------------------------------------------------------------- stats
+# stats
 
 def tci(vals):
     v = np.asarray([x for x in vals if np.isfinite(x)], dtype=float)
@@ -197,7 +197,7 @@ def logistic(X, y, l2=1e-4, iters=100):
     return b
 
 
-# ---------------------------------------------------------------- state sets
+# state sets
 
 def eval1000_states():
     """Levels 100000-100999 (trap preference and standard rewiring eval). Geometry read from the am_tie rollouts,
@@ -286,7 +286,7 @@ def set_summary(name, df, weight=None, note=""):
     return row
 
 
-# ---------------------------------------------------------------- behaviour on the 1000 eval levels
+# behaviour on the 1000 eval levels
 
 def episodes_eval1000(geo):
     """Per-episode outcomes on levels 100000-100999 for every checkpoint whose per-episode result is stored."""
@@ -418,7 +418,7 @@ def logistic_w(X, y, w, l2=1e-4, iters=100):
     return b
 
 
-# ---------------------------------------------------------------- mechanism banks (all equidistant)
+# mechanism banks (all equidistant)
 
 def cue_rows(bank):
     rows = []
@@ -526,7 +526,7 @@ def divbank_pushpull(div):
     return t
 
 
-# ---------------------------------------------------------------- robot add-on
+# robot add-on
 
 def robot_at():
     """AttributeTable colour-configuration scenes: does the conflict choice follow the object nearer the gripper?"""
@@ -550,7 +550,7 @@ def robot_at():
     return t
 
 
-# ---------------------------------------------------------------- main
+# main
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
@@ -560,7 +560,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     checks = {}
 
-    # ---- 1. state sets
+    # 1. state sets
     geo, n_files = eval1000_states()
     checks["eval1000_geometry_files_agreeing"] = n_files
     tie = pd.read_csv(ROBO / "am_tie/raw/raw_gm_6313_conflict.csv", usecols=["level", "d_line", "d_gem"])
@@ -612,7 +612,7 @@ def main():
     # cross-tab of distance relation and first-move branch on the eval levels
     pd.crosstab([geo.rel, geo.branch], [geo.dirs_line, geo.dirs_gem]).to_csv(out / "eval1000_rel_by_branch_dirs.csv")
 
-    # ---- 2. behaviour by distance stratum on the eval levels
+    # 2. behaviour by distance stratum on the eval levels
     ep = episodes_eval1000(geo)
     ps = per_seed_strata(ep)
     ps.to_csv(out / "behaviour_eval1000_per_seed.csv", index=False)
@@ -682,7 +682,7 @@ def main():
     summarize(dd, ["group"], [c for c in dd.columns if c.startswith("ll_")]).to_csv(
         out / "distance_definition_fit_summary.csv", index=False)
 
-    # ---- 3. mechanism numbers by common distance d (all mechanism banks are equidistant)
+    # 3. mechanism numbers by common distance d (all mechanism banks are equidistant)
     cue = cue_rows(bank)
     pc = per_seed_mean(cue, ["group", "edit", "dbin"], ["S_fav", "S_comp", "dC_log", "pushpull"])
     pa = per_seed_mean(cue, ["group", "edit"], ["S_fav", "S_comp", "dC_log", "pushpull"]).assign(dbin="all")
@@ -769,7 +769,7 @@ def main():
     summarize(pdv, ["group", "edit", "dbin"], ["S_fav", "S_comp", "dC_log", "pushpull"]).to_csv(
         out / "mech_divbank_pushpull_by_d_summary.csv", index=False)
 
-    # ---- 4. robot add-on
+    # 4. robot add-on
     rt = robot_at()
     rt.to_csv(out / "robot_AT_condition_scenes_per_episode.csv", index=False)
     rows = []

@@ -90,7 +90,7 @@ def band(v: np.ndarray) -> tuple[float, float]:
     return float(v.mean()), tci(len(v)) * float(v.std(ddof=1)) / np.sqrt(len(v))
 
 
-# ---------- loaders: every panel becomes {"GM": {site: [3]}, "Non-GM": ..., "init": ..., "delta": ...} ----------
+# loaders: every panel becomes {"GM": {site: [3]}, "Non-GM": ..., "init": ..., "delta": ...}
 
 def load_maze(path: Path) -> dict:
     """Init is 3 shared draws (not matched per checkpoint); delta = checkpoint AUC minus the init mean at that site."""
@@ -177,7 +177,7 @@ def load_init_file(path: Path, concept: str) -> dict:
     return {s: band(np.array(d[s])) for s in SITES}
 
 
-# ---------- drawing ----------
+# drawing
 
 def style_axes(ax, title: str, letter: str) -> None:
     ax.set_xticks(range(len(SITES)), SITE_LABEL)

@@ -50,7 +50,7 @@ def pick_device():
                         "cuda" if torch.cuda.is_available() else "cpu")
 
 
-# ----------------------------------------------------------------------------- harvest
+# harvest
 def harvest(args) -> None:
     """Render base and canonical swap views for all 196 bank states, as run_ras_canon_fisher.build_world does.
 
@@ -115,7 +115,7 @@ def harvest(args) -> None:
     print(json.dumps(ident), flush=True)
 
 
-# ----------------------------------------------------------------------------- saliency
+# saliency
 def load_net(label: str, device):
     import torch
     from common.model import ImpalaModel
@@ -183,7 +183,7 @@ def score(args) -> None:
     np.savez_compressed(args.out / f"saliency_maps_{args.net}.npz", **maps)
 
 
-# ----------------------------------------------------------------------------- summary
+# summary
 def seed_stats(vals):
     a = np.asarray(vals, float)
     m = float(a.mean())
@@ -254,7 +254,7 @@ def summarize(args) -> dict:
     return out
 
 
-# ----------------------------------------------------------------------------- figures
+# figures
 def palette():
     sys.path.insert(0, str(ROOT / "figures"))
     try:

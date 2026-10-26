@@ -25,7 +25,7 @@ def bank_path(env, variant):
     return os.path.join(C.BANKS, f"{env}_audit_{variant}.npz")
 
 
-# ---------------------------------------------------------------- layout statistics
+# layout statistics
 
 def ref_xy(env, b):
     """Point the conflict is seen from: the TCP in AT (the arm goes to the object), the cube in SZ (it gets pushed)."""
@@ -79,7 +79,7 @@ def stats(a):
     pd.DataFrame(rows).to_csv(fn, index=False)
 
 
-# ---------------------------------------------------------------- strict t=0 banks (mirror pairs)
+# strict t=0 banks (mirror pairs)
 
 def sample_strict(env, n_pairs, seed, min_angle, max_ddist):
     """Equidistant, wide-bearing conflicts seen from the start TCP (AT) or the cube (SZ), each with its y-mirror
@@ -165,7 +165,7 @@ def save_bank(bank, path):
     print(f"wrote {path} n={len(bank['sign'])}", flush=True)
 
 
-# ---------------------------------------------------------------- decision-point banks (mid-episode frames)
+# decision-point banks (mid-episode frames)
 
 def decision_rule(env, tcp, u, v, cube, cube0, live):
     """AT: the arm is between the objects (angle u-TCP-v in xy >= 90 deg) and >= 3 cm from both surfaces.
@@ -277,7 +277,7 @@ def build_decision(a):
     env.close()
 
 
-# ---------------------------------------------------------------- geometry per bank variant
+# geometry per bank variant
 
 def balanced_subset(b, keep_mask, seed=0):
     """Indices with keep_mask, subsampled so both conflict orientations (and, for decision banks, both source

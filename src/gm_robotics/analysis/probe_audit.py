@@ -17,7 +17,7 @@ SEEDS = {"AT": dict(gm=[2, 3, 4], control=[2, 3, 4, 5]), "SZ": dict(gm=[0, 1, 2]
          "LR": dict(gm=[1, 2, 3], control=[1, 2, 3]), "PTM": dict(gm=[0, 1, 2], control=[0, 1, 2])}
 
 
-# ---------------------------------------------------------------- targets
+# targets
 
 def targets(b, env):
     """{name: (y, kind)}; kind 'auc' (binary) or 'r2'. NaN entries in y are excluded from fit and score."""
@@ -81,7 +81,7 @@ def subsets(b, env):
     return {"all": np.ones(n, bool), "far": np.linalg.norm(b["goal"][:, :2] - CORNER, axis=1) >= 0.10}
 
 
-# ---------------------------------------------------------------- features
+# features
 
 @torch.no_grad()
 def features(agent, bank, dev, bs=256):
@@ -121,7 +121,7 @@ def train_span(xtr, xte):
     return (U * s).float(), (xte.double() @ V).float(), ev.float()
 
 
-# ---------------------------------------------------------------- probes
+# probes
 
 def score(y, p, kind):
     return C.gmg_linear.roc_auc(y, p) if kind == "auc" else C.gmg_linear.r2_score(y, p)

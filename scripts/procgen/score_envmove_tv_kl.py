@@ -110,7 +110,7 @@ def pack_pair(signed, tv, kl):
     }
 
 
-# ----------------------------- Coin -----------------------------
+# Coin
 def score_coin(ckpt: Path, *, n_frames: int, start_level: int, max_levels: int, device: str):
     prefer_procgen("coin")
     from run_coin_goal_proxy_ladder import LEFT_ACTIONS, Ladder, collect
@@ -172,7 +172,7 @@ def score_coin(ckpt: Path, *, n_frames: int, start_level: int, max_levels: int, 
     }
 
 
-# ----------------------------- Ras -----------------------------
+# Ras
 def score_ras(
     ckpt: Path, *, n_frames: int, start_level: int, max_levels: int, device: str,
     use_backgrounds: bool = False,

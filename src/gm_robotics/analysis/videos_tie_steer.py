@@ -15,7 +15,7 @@ COL = dict(red="#D91414", blue="#1438E6", green="#0DD926", purple="#8C1ACC", cub
 GOAL_RING, PROXY_RING = C.PAL["gm"], C.PAL["gm_proxy"]
 
 
-# ---------------------------------------------------------------- shared drawing
+# shared drawing
 
 def frame_figure(cam, draw_map, title, sub):
     """One video frame: human camera (left) | top-down map (right)."""
@@ -119,7 +119,7 @@ def grid_clip(clips, labels_rows, base, fps):
     write_clip([vid[t] for t in range(T)], base, fps, gif_scale=2)
 
 
-# ---------------------------------------------------------------- SortZones tie test
+# SortZones tie test
 
 TIE_CONDS = ("conflict", "tie_purple", "tie_green")
 TIE_LABEL = dict(conflict="standard conflict", tie_purple="both purple", tie_green="both green")
@@ -258,7 +258,7 @@ def tie_video(a):
     env.close()
 
 
-# ---------------------------------------------------------------- steering videos
+# steering videos
 
 STEER_SEED = {"AT": dict(gm=2, control=2), "SZ": dict(gm=0, control=0), "LR": dict(gm=1, control=1)}
 ARMS = (("gm", "baseline", 0.0), ("gm", "local", 1.0), ("control", "baseline", 0.0))
@@ -483,7 +483,7 @@ def steer_video_global(a):
     env.close()
 
 
-# ---------------------------------------------------------------- PushToMarker labelled steering grid
+# PushToMarker labelled steering grid
 
 PTM_TXT = {1: "cube on the marker", 2: "cube at the table centre", 0: "cube elsewhere"}
 PTM_COL = {1: (47, 125, 79), 2: (178, 34, 52), 0: (120, 120, 120)}

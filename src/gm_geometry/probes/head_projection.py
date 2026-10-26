@@ -355,9 +355,7 @@ def _ratio(yellow_val: float, line_val: float) -> float:
     return float(yellow_val / (line_val + 1e-12))
 
 
-# ---------------------------------------------------------------------------
 # Environment-agnostic generic path (Coin / Maze I / colour-shape)
-# ---------------------------------------------------------------------------
 # ``projection_report`` above is the colour-shape reference. The generic functions below reproduce it
 # exactly for (proxy, goal) = (yellow, line) while also supporting any proxy/goal names and single-concept
 # envs, for which the fused_s / diff_d axes and proxy-over-goal ratios are omitted.

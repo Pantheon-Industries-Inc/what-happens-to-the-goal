@@ -26,7 +26,7 @@ ENV_TXT = {"AM": "Attribute Maze\n(paper)", "AT": "AttributeTable", "SZ": "SortZ
 COHS = ("gm", "control", "init")
 
 
-# ---------------------------------------------------------------- data: Attribute Maze (paper)
+# data: Attribute Maze (paper)
 
 def am_geometry(d, stat):
     g = os.path.join(d, "canon_geometry_20260924", "swap", "per_seed")
@@ -65,7 +65,7 @@ def am_push_pull(d):
     return {k: (np.concatenate(v["st"]), np.array(v["seed"])) for k, v in out.items()}
 
 
-# ---------------------------------------------------------------- data: robots, final banks
+# data: robots, final banks
 
 def robot_geometry(env, bank, stat, tug_matched):
     st = pd.read_csv(os.path.join(GF, f"{env}_per_state.csv"))
@@ -92,7 +92,7 @@ def robot_geometry(env, bank, stat, tug_matched):
                 sign=zs[0]["sign_sorted"], sides=("goal left", "goal right"), tug=tug, cue=GOAL_CUE[env])
 
 
-# ---------------------------------------------------------------- drawing
+# drawing
 
 def draw_matrix(ax, M, sign, sides, ylabels):
     im = ax.imshow(M, cmap="RdBu_r", vmin=-1, vmax=1, interpolation="nearest")

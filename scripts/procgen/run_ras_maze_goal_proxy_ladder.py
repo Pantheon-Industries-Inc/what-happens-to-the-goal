@@ -45,7 +45,7 @@ GRID = 5  # world_dim
 # Causal rungs relocate only F (set_object present=0, then present=1 at a new cell) and patch C_F into the base pass.
 
 
-# ----------------------------- env set_object helpers -----------------------------
+# env set_object helpers
 def unwrap_base(env):
     return _unwrap_base(env, "set_object", on_missing="none")
 
@@ -75,7 +75,7 @@ def obs_after_edit(env):
     return x
 
 
-# ----------------------------- policy wrapper w/ hooks -----------------------------
+# policy wrapper w/ hooks
 class Ladder:
     def __init__(self, policy, device):
         self.policy = policy.to(device).eval()
@@ -195,7 +195,7 @@ class Ladder:
         return pol, val
 
 
-# ----------------------------- geometry helpers -----------------------------
+# geometry helpers
 def obj_xy(loc, feature):
     return loc["line_xy"] if feature == "line" else loc["gem_xy"]
 
@@ -240,7 +240,7 @@ def find_relocations(env, state0, which, agent_xy, obj_old_xy, base_obs):
     return best_moved, best_xy, same_obs
 
 
-# ----------------------------- Stage A: choice-point collection -----------------------------
+# Stage A: choice-point collection
 def collect(lad, *, n_target, start_level, max_levels, max_steps, obj1, obj2, greedy,
             verbose, max_per_level=3, use_backgrounds=False):
     frames = []
@@ -329,7 +329,7 @@ def collect(lad, *, n_target, start_level, max_levels, max_steps, obj1, obj2, gr
     return frames
 
 
-# ----------------------------- Stage B: probes / floors -----------------------------
+# Stage B: probes / floors
 def _heldout_auc(x, y, levels, n_shuffle=50, seed=0):
     rng = np.random.default_rng(seed)
     ok = np.isfinite(y.astype(float))
@@ -510,7 +510,7 @@ def rung23_wiring(lad, frames, present):
     return out
 
 
-# ----------------------------- Stage C: causal patching -----------------------------
+# Stage C: causal patching
 def _tensor(donor_caps, locus):
     return torch.as_tensor(donor_caps[locus][None], dtype=torch.float32)
 
@@ -632,7 +632,7 @@ def head_divergence(lad, frames, n_null=4000, seed=0):
     }
 
 
-# ----------------------------- driver -----------------------------
+# driver
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", type=Path, required=True)

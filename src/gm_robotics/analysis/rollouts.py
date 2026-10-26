@@ -62,7 +62,7 @@ def native(env_name, agents, bs, out_csv, dev):
     pd.DataFrame(rows).to_csv(out_csv, index=False)
 
 
-# ---------------------------------------------------------------- AttributeTable steering
+# AttributeTable steering
 
 COPIES = ("base", "colour_swap", "shape_swap")  # d_comp = h(colour_swap) - h(shape_swap) points toward the goal at u
 

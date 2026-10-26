@@ -71,7 +71,7 @@ def sweep_xy(cube_xy, d, side=1):
     return cube_xy + d * np.array([c * ray[0] - s * ray[1], s * ray[0] + c * ray[1]])
 
 
-# ---------------------------------------------------------------- schematic
+# schematic
 def table(ax, ctr, view):
     ax.set_facecolor(TABLE)
     ax.set_xlim(ctr[0] - view, ctr[0] + view)
@@ -192,7 +192,7 @@ def legend_schematic(fig, y_in, paths_too=True, gripper_too=True):
     fs.legend_row(fig, h[k:], [x.get_label() for x in h[k:]], y_in=y_in, handlelength=1.4)
 
 
-# ---------------------------------------------------------------- frames
+# frames
 def project(K, E, xyz):
     pc = E[:3, :3] @ xyz + E[:3, 3]
     uv = K @ pc

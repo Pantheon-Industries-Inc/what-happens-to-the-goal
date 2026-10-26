@@ -29,7 +29,7 @@ def trunk_torch_seed(trunk):
     return 1000 + int(trunk[4:])
 
 
-# ------------------------------------------------------------------ Coin
+# Coin
 
 def coin_imports(root):
     add_procgen_paths(root)
@@ -128,7 +128,7 @@ def coin_native(a):
     print(f"[coin native {a.trunk}] {ev['success_rate']:.3f} {ev['outcome_rates']}", flush=True)
 
 
-# ------------------------------------------------------------------ Attribute Maze (black, fixed oracle)
+# Attribute Maze (black, fixed oracle)
 
 def am_imports(root):
     import am_oracle_fix as AF
@@ -311,7 +311,7 @@ def am_disjoint_eval(a):
     print(f"[am disjoint {a.trunk}] n={len(r)} R_goal={np.mean(r == 10):.3f} D={np.mean(r != 0):.3f}", flush=True)
 
 
-# ------------------------------------------------------------------ launcher
+# launcher
 
 def launch(a):
     """One fresh subprocess per job (procgen/torch state leaks across checkpoints in one long process)."""

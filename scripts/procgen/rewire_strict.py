@@ -45,7 +45,7 @@ def digest(u8):
     return hashlib.blake2b(np.ascontiguousarray(u8).tobytes(), digest_size=16).digest()
 
 
-# ------------------------------------------------------------------ env glue
+# env glue
 
 def env_imports(env, root):
     if env == "am":
@@ -140,7 +140,7 @@ def make_policy(trunk_policy, readout):
     return Rewired().eval()
 
 
-# ------------------------------------------------------------------ banks and subsets
+# banks and subsets
 
 def work_env(a):
     d = Path(a.work) / a.env
@@ -292,7 +292,7 @@ def subset(env, data, work):
     return idx[~is_val], idx[is_val], len(keep_g)
 
 
-# ------------------------------------------------------------------ BC
+# BC
 
 def train(a):
     """All readouts x data conditions for one trunk; features cached once on the GPU."""
@@ -416,7 +416,7 @@ def setup_groups(a):
     np.save(w / "groups.npy", np.load(src))
 
 
-# ------------------------------------------------------------------ closed-loop eval (CPU, one process per arm)
+# closed-loop eval (CPU, one process per arm)
 
 def evaluate(a):
     import torch
@@ -501,7 +501,7 @@ def coin_rollouts(a, policy):
                 mean_max_progress=ev.get("mean_max_progress")), rows
 
 
-# ------------------------------------------------------------------ launcher
+# launcher
 
 def launch(a):
     """One fresh subprocess per job (procgen env construction slows in long-lived processes)."""

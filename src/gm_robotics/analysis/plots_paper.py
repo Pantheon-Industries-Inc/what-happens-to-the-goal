@@ -52,7 +52,7 @@ def load(kind, env):
     return pd.read_csv(f) if os.path.exists(f) else None
 
 
-# ---------------------------------------------------------------- (a) outside / inside table
+# (a) outside / inside table
 
 TAB_COLS = [("KL", "KL"), ("Q_h_fc", "$Q$"), ("G_h_fc", "$G$"), ("D_F_h_fc", "$D_F$"),
             ("trF_per_d_h_fc", "tr$(F)/d$"), ("dnorm2_h_fc", r"$\|\Delta\|^2$")]
@@ -138,7 +138,7 @@ def outside_inside_table():
         save(fig, f"table_outside_inside_{tag}")
 
 
-# ---------------------------------------------------------------- (b) G vs D_F
+# (b) G vs D_F
 
 def g_vs_df(site="h_fc"):
     envs = [e for e in ENVS if load("worldedit", e) is not None]
@@ -186,7 +186,7 @@ def g_vs_df(site="h_fc"):
     save(fig, "fig_g_vs_df")
 
 
-# ---------------------------------------------------------------- (c) probes by depth
+# (c) probes by depth
 
 SITES = [("conv1", r"$h^{(1)}$"), ("conv2", r"$h^{(2)}$"), ("conv3", r"$h^{(3)}$"), ("h_pre", r"$h_{\mathrm{pre}}$"),
          ("h_fc", r"$h_{\mathrm{fc}}$")]
@@ -236,7 +236,7 @@ def probes_by_depth():
     save(fig, "fig_probes_by_depth")
 
 
-# ---------------------------------------------------------------- (d) competition geometry
+# (d) competition geometry
 
 def cohort_points(ax, xs, vals_by_coh, offs=(-0.22, 0.0, 0.22)):
     for (coh, col), dx in zip((("gm", P["gm"]), ("control", P["nongm"]), ("init", P["init"])), offs):

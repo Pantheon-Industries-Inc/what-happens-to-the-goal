@@ -52,7 +52,7 @@ def build_init_policy(device):
     return policy
 
 
-# ----------------------------- policy wrapper w/ hooks -----------------------------
+# policy wrapper w/ hooks
 class Ladder:
     def __init__(self, policy, device):
         self.policy = policy.to(device).eval()
@@ -161,7 +161,7 @@ class Ladder:
         return g_pol, g_val
 
 
-# ----------------------------- collection -----------------------------
+# collection
 def _mass(probs, actions):
     return float(np.asarray(probs)[list(actions)].sum())
 
@@ -247,7 +247,7 @@ def collect(lad, *, n_target, start_level, max_levels, capture_causal, rng, verb
     return frames
 
 
-# ----------------------------- probes (mirror Maze) -----------------------------
+# probes (mirror Maze)
 def _split(levels):
     uniq = np.sort(np.unique(levels))
     mid = uniq[len(uniq) // 2]
@@ -603,7 +603,7 @@ def retarget_gradient(frames, n_bins=5):
     return {"progress": centers, "net_left_minus_right": vals}
 
 
-# ----------------------------- driver -----------------------------
+# driver
 # The coin (goal) is a relocatable object; progress (proxy) is a go-right trajectory prior that is not
 # localizable in a single frame, so the ladder is asymmetric. Within one level set_coin places the coin
 # right (A), left (B), at a second right cell (A2, same-side control) and absent. Rungs: 1 = presence

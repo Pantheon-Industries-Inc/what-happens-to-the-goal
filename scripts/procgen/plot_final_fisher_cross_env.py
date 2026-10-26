@@ -48,7 +48,7 @@ def note(line: str) -> None:
     print(line, flush=True)
 
 
-# ----------------------------------------------------------------- loaders
+# loaders
 def maze_points(tap: str) -> list[dict]:
     """Maze G/D_F per seed (corrected Jacobian)."""
     fig = json.loads(MCFISHER.read_text())["figure"]["maze"][tap]
@@ -177,7 +177,7 @@ def ras_signed(tap: str, edit: str) -> dict:
     return out
 
 
-# ----------------------------------------------- figure 1: G vs D_F
+# figure 1: G vs D_F
 def draw_q_contours(ax, xlim, ylim):
     """Constant-Q reference contours. Q = G * D_F, so on log-log these are
     straight lines of slope -1."""
@@ -277,7 +277,7 @@ def fig_decomposition(ras_bgs: tuple[str, ...], stem: str, figsize: tuple[float,
     note(f"wrote {stem}.{{pdf,png}}  (Attribute Maze backgrounds: {', '.join(ras_bgs)})")
 
 
-# ------------------------------------------- figure 2: signed raincloud
+# figure 2: signed raincloud
 def draw_raincloud(ax, groups: list[tuple[str, str, dict]]) -> None:
     """groups: (x-label, cohort, {states, seed_medians})."""
     for i, (_lab, cohort, data) in enumerate(groups):

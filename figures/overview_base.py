@@ -111,9 +111,7 @@ def interventions(env):
     return out
 
 
-# ---------------------------------------------------------------------------
 # Style
-# ---------------------------------------------------------------------------
 PAL = {
     "gm_goal": "#7A1520", "gm_proxy": "#C45C58", "nongm": "#3D8B8B",
     "init": "#8E8E8E", "ink": "#2A2A2A", "mute": "#6E6E6E", "paper": "#FFFFFF",
@@ -296,9 +294,7 @@ def legend_item(ax, xi, yi, kind, col, lbl):
     return xi + 0.21 + 0.052 * len(lbl) + 0.12
 
 
-# ---------------------------------------------------------------------------
 # Layout B: rows per regime, one shared horizontal depth axis
-# ---------------------------------------------------------------------------
 def layout_b(thumbs, widths, path):
     W, H = 5.5, 2.72
     fig = plt.figure(figsize=(W, H))
@@ -367,9 +363,7 @@ def layout_b(thumbs, widths, path):
     plt.close(fig)
 
 
-# ---------------------------------------------------------------------------
 # Layout A: columns per regime, one shared vertical depth axis
-# ---------------------------------------------------------------------------
 def layout_a(thumbs, widths, path):
     W, H = 5.5, 2.85
     fig = plt.figure(figsize=(W, H))

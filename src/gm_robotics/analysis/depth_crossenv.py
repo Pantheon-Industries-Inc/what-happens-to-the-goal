@@ -42,7 +42,7 @@ def main():
     out = D.ensure_out()
     L = ["# Cross-env depth tables (Q1, Q5, Q6)", "", "Mean [95% t-CI] over seeds; GM - init and GM - Non-GM are Welch intervals.", ""]
 
-    # --- probes, LR and PTM
+    # probes, LR and PTM
     L += ["## Goal decodability by depth (probe audit, held-out probe bank, start frames)", "",
           "xy = mean of the x and y R2 per seed. side = marker_left AUC.", "",
           "| env | probe | target | site | GM | Non-GM | init | GM - init |", "|---|---|---|---|---|---|---|---|"]
@@ -63,13 +63,13 @@ def main():
                              f"{D.fmt_ci(v['init'])} | {D.fmt(*D.welch(v['gm'], v['init']))} |")
     pd.DataFrame(prow).to_csv(os.path.join(out, "q1_probe_depth_LR_PTM.csv"), index=False)
 
-    # --- Maze (paper) probe controls at h_pre, from tab:probe-controls (mean +- SD over 3 checkpoints; no per-seed file)
+    # Maze (paper) probe controls at h_pre, from tab:probe-controls (mean +- SD over 3 checkpoints; no per-seed file)
     L += ["", "Paper Maze, h_pre (Table tab:probe-controls, mean +- SD, AUC): cheese presence GM 0.544 +- 0.01 vs init "
           "0.620 +- 0.02 (Non-GM 0.997); cheese bearing 0.712 vs init 0.686 (agent position alone 0.830); bearing with "
           "corner fixed 0.598 vs init 0.729 (position 0.703). So in Maze, as in LR, GM goal decodability at h_pre is at "
           "or below a random network.", ""]
 
-    # --- rewiring, robots
+    # rewiring, robots
     ra = pd.read_csv(os.path.join(RA, "rewire_all_per_seed.csv"))
     L += ["## Rewiring from h_pre (final protocols) and chance-corrected recovery", "",
           "norm = (GM - chance) / (mean Non-GM - chance) per GM seed; GM - init excess Welch.", "",
@@ -88,7 +88,7 @@ def main():
         L.append(f"| {task} | {D.fmt_ci(gm)} | {D.fmt_ci(ng)} | {D.fmt_ci(ini)} | {np.nanmean(ch):.3f} | "
                  f"{D.fmt(*D.welch(gm, ini))} | {D.fmt_ci(nrm)} | {D.fmt_ci(nri)} |")
 
-    # --- rewiring, Maze
+    # rewiring, Maze
     mz = maze_rewire()
     mz.to_csv(os.path.join(out, "q1_maze_rewire_per_seed.csv"), index=False)
     L += ["", "### Paper Maze rewiring (data/probes/rewire_aligned_20260922, per seed)", "",
@@ -125,7 +125,7 @@ def main():
     L.append(f"An LR-sized normalised recovery ({lr['norm_gm']:.2f}) would predict Maze GM h_pre reach "
              f"{pred:.3f} (remix floor); observed {D.fmt_ci(gm)}.")
 
-    # --- per-layer rewiring (depth table)
+    # per-layer rewiring (depth table)
     dp = pd.read_csv(os.path.join(RA, "depth", "depth_per_seed.csv"))
     L += ["", "## Rewired goal reach by layer (depth_per_seed.csv; AT / SZ = ctrl2 protocol)", "",
           "| env | site | GM | Non-GM | init | GM - init |", "|---|---|---|---|---|---|"]

@@ -198,7 +198,7 @@ def main():
         "pixel64": obs.reshape(len(obs), -1).astype(np.float64),
     }
 
-    # --- 1-3: grouped probes ------------------------------------------------------------------
+    # 1-3: grouped probes
     raw = []
     for s in args.seeds:
         test_all = split_masks(groups, s)
@@ -241,7 +241,7 @@ def main():
         for k in ref_feats:
             summary["reference"][f"{c}|{k}"] = {key: ckpt_mean(k, k, c, key) for key in ("auc", "wb4", "wb8", "wb25")}
 
-    # --- producer comparison ------------------------------------------------------------------
+    # producer comparison
     prod = {}
     with open(DATA_ROOT / "probes/maze_probes_grouped_20260924/checkpoint_level.csv") as f:
         for r in csv.DictReader(f):
@@ -266,7 +266,7 @@ def main():
     summary["producer_cmp_max_abs_diff_ckpt_sites"] = float(max(r["abs_diff"] for r in cmp if r["arm"] not in ref_feats))
     summary["producer_cmp_n_over_0.01"] = int(sum(r["abs_diff"] > 0.01 for r in cmp))
 
-    # --- 4: counterfactual edit check ------------------------------------------------------------
+    # 4: counterfactual edit check
     twin = {(level[i], tuple(agent[i])): i for i in range(len(level)) if present[i] == 0}
     ndiff, outside, win_pos, win_neg, pair_lvl = [], 0, [], [], []
     oi = obs_u8.astype(int)
@@ -314,7 +314,7 @@ def main():
         "frac_present_cheese_is_tr": float(tr_mask.mean()),
     }
 
-    # --- 5: provenance (original position-bin split, patched vs unpatched) ----------------------
+    # 5: provenance (original position-bin split, patched vs unpatched)
     dvi = json.loads((DATA_ROOT / "probes/maze_layerwise_probe_redo_20260913/delta_vs_init_fcfix_20260922.json").read_text())["arms"]
     full = json.loads((DATA_ROOT / "probes/maze_layerwise_probe_redo_20260913/full_fcfix_20260922.json").read_text())["arms"]
     pb = bins_of(agent, 4)

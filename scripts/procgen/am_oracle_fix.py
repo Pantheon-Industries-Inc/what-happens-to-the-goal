@@ -47,7 +47,7 @@ def ckpt_path(root, seed, kind):
     return ckpt_dir(root, "ras") / f"{seed}_{kind}.pth"
 
 
-# ------------------------------------------------------------------ bank collection (GPU)
+# bank collection (GPU)
 
 def cmd_collect(a):
     """One driver of one cohort's oracle bank, both label sets; run once per driver in its own process."""
@@ -236,7 +236,7 @@ def cmd_diverge(a):
         env.close()
 
 
-# ------------------------------------------------------------------ rewire arms (GPU)
+# rewire arms (GPU)
 
 def arm_name(role, arm, seed):
     return f"{role}_{arm}_{seed}"
@@ -335,7 +335,7 @@ def cmd_launch(a):
             print(" ".join(map(str, j)), f"rc={rc}", flush=True)
 
 
-# ------------------------------------------------------------------ analysis (local)
+# analysis (local)
 
 T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262}
 
