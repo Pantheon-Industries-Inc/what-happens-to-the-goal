@@ -85,7 +85,7 @@ python scripts/robotics/train.py AttributeTable-v1 gm --seed 3 --total-timesteps
 ## Run an analysis
 
 ```bash
-python scripts/procgen/run_coin_worldedit_canon.py   # Coin world edits on the canonical state bank
+python scripts/procgen/run_coin_worldedit_canon.py   # Coin world edits on the canonical state bank (reads data/checkpoints/coin)
 python figures/main_probes.py                        # probe figure from the saved probe results
 
 mkdir -p data/robotics && cd data/robotics           # robot analyses read and write relative to this directory

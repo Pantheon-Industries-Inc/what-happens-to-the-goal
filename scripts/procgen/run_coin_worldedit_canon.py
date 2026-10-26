@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +21,9 @@ from gm_geometry.probes.coin_location import (
 )
 from gm_geometry.probes.coin_rollout import harvest_with_state_snapshot, load_policy, make_env
 from gm_geometry.probes.fisher_sensitivity import kl_categorical
+from gm_geometry.utils import device as default_device
+
+DATA_ROOT = Path(os.environ.get("GM_DATA_ROOT", Path(__file__).resolve().parents[2] / "data"))
 
 GM_CKPTS = ["6033_gm_20M.pth", "6037_gm_120M.pth", "6051_gm_55M.pth"]
 NONGM_CKPTS = ["7001_teach.pth", "7002_teach.pth", "7003_teach.pth"]
@@ -156,12 +160,13 @@ def agg(vals: list) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--ckpt-dir", type=Path, required=True)
-    ap.add_argument("--bank", type=Path, required=True)
-    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--ckpt-dir", type=Path, default=DATA_ROOT / "checkpoints/coin")
+    ap.add_argument("--bank", type=Path,
+                    default=DATA_ROOT / "probes/coin_canonical_bank_20260924/coin_canonical_bank.json")
+    ap.add_argument("--out", type=Path, default=DATA_ROOT / "probes/coin_worldedit_canon_20260924")
     ap.add_argument("--max-steps", type=int, default=200)
     ap.add_argument("--max-levels", type=int, default=40_000)
-    ap.add_argument("--device", type=str, default="cuda")
+    ap.add_argument("--device", type=str, default=str(default_device()))
     ap.add_argument("--limit", type=int, default=0, help="debug: cap states per source")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
