@@ -172,7 +172,7 @@ def main() -> None:
         w.writerows(per_ckpt)
     res = {"definition": "KL(pi(.|s) || pi(.|s_e)), s_e = cheese relocated to the reachable bl extreme, exact through "
                          "logits = W_pi h_fc + b_pi; states = 128-frame GM-1080 gm_rollouts decision-fork bank "
-                         "(job 28694, CPU re-dump job 28781). Per checkpoint: mean (and median) over the 128 states; "
+                         "(production Fisher run, re-dumped on CPU). Per checkpoint: mean (and median) over the 128 states; "
                          "cohort: mean, SD (ddof=1) and 95% t-CI over the 3 seed values.",
            "sources": {"perstate": str(PERSTATE.relative_to(REPO)), "production_rows": str(PROD_ROWS.relative_to(REPO)),
                        "fork_kl": str(FORKS.relative_to(REPO)), "dump": str(GEOM.relative_to(REPO))},

@@ -221,7 +221,7 @@ def main() -> None:
                     print(f"{src_name}/{lab}: {json.dumps(out['summary'])}", flush=True)
 
     payload = {
-        "job_note": "policy-valid dual-source Coin signed-derivative harvest, corrects job 24479's single-policy bank",
+        "note": "policy-valid dual-source Coin signed-derivative harvest (GM and Non-GM rollouts, not a single-policy bank)",
         "gm_seeds_used_for_gm_rollouts_warm": "gm_6033",
         "nongm_seeds_used_for_nongm_rollouts_warm": "nongm_7001",
         "n_frames_requested": args.n_frames,

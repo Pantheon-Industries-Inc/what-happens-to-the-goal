@@ -357,7 +357,7 @@ def summarize(out: Path, n_mc_note: str) -> dict:
     lines = ["# Finite-edit calibration of the Fisher quadratic: exact KL vs ½t²Q", "",
              "KL(t) = KL(π(h) ‖ π(h+tΔ)) through the exact downstream map; ½t²Q with Q = ΔᵀFΔ, F at the base state "
              "(J = ∂logits/∂h, corrected Jacobian). Per seed: median over states. Cell: mean ± SD across the 3 seed "
-             "medians (SD ddof = 1, n = 3); scientific notation below 0.01. Maze/Coin: only states whose Q matches the production row of job 28694 (paper population) are used. Ratio = per-seed median over states of "
+             "medians (SD ddof = 1, n = 3); scientific notation below 0.01. Maze/Coin: only states whose Q matches the production Fisher row (paper population) are used. Ratio = per-seed median over states of "
              "KL/(½t²Q), then mean ± SD across seeds. frac>1 = mean fraction of states with KL(1) > ½Q. "
              f"t = 0 is identically 0 for both. {n_mc_note} Producer: scripts/procgen/fisher_finite_kl_calibration.py.", "",
              "| env | edit | tap | cohort | n/seed | " + " | ".join(f"KL t={t:g}" for t in t_show) + " | "

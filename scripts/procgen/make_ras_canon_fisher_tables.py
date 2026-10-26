@@ -65,7 +65,7 @@ HEADER = ("Attribute Maze, canonical conflict bank (canonical_bank_sha256 0f45ca
           "medians (SD ddof=1, n = 3); 95% t-CI (t₂ = 4.30) in the side column. init = 3 random-initialization draws "
           "(torch.manual_seed 3000–3002). Values shown as 0.000 ± 0.00 are below 5e-4, not exactly zero. Taps: h_fc = "
           "policy.embedder output; h_pre = flatten(ReLU(block3)). Sign +1 = line North / gem East. Source: "
-          "{src} (rows: data/probes/canon_fisher_20260924/rows/, job 28611; checker-verified).")
+          "{src} (rows: data/probes/canon_fisher_20260924/rows/; checker-verified).")
 
 
 def main() -> None:

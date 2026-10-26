@@ -111,7 +111,7 @@ def harvest(args) -> None:
     np.savez_compressed(args.out / "bank_am_black.npz", **{k: np.array(v) for k, v in rec.items()})
     ident = {"canonical_bank_sha256": FROZEN, "n_states": len(states), "n_base_obs_sha256_match": n_obs_ok,
              "state_key_match_all_views": True, "edits": {v: list(edit_objects(v)) for v in VIEWS},
-             "note": "raw procgen state bytes differ between the arm64 scratch build and the cluster build; "
+             "note": "raw procgen state bytes differ between the arm64 and x86-64 procgen builds; "
                      "obs pixels and decoded geometry are identical"}
     (args.out / "bank_am_identity.json").write_text(json.dumps(ident, indent=1))
     print(json.dumps(ident), flush=True)

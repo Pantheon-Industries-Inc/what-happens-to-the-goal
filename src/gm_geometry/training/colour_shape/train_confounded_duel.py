@@ -113,7 +113,7 @@ if __name__ == "__main__":
             project="GMG-Maze",
             name=f"{args.exp_name}-seed{args.seed}",
             config=cfg,
-            tags=args.wandb_tags or ["confounded-duel", "claim3-control", "gm-geometry"],
+            tags=args.wandb_tags or ["confounded-duel", "control"],
             dir=logdir,
         )
 

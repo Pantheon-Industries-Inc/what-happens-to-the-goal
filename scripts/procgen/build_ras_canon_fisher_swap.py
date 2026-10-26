@@ -93,8 +93,8 @@ def main() -> None:
              "colour_swap=(yellow_line_diag, red_gem); ablations supplementary only",
              "D_COMP": "h(colour_swap) - h(shape_swap) = delta_colour_swap - delta_shape_swap (points toward line cell u)",
              "canonical_bank_sha256": "0f45ca6766f2ebc660fdbbbfc66cb19cd145833e3c7da75b4c95ea2fd31b21b9",
-             "producer": "run_ras_canon_fisher.py job 28611 (swap rows computed in-job from exact float64 deltas); "
-                         "geom_swap/ built by scripts/build_ras_canon_fisher_swap.py",
+             "producer": "run_ras_canon_fisher.py (swap rows computed in the same run from exact float64 deltas); "
+                         "geom_swap/ built by scripts/procgen/build_ras_canon_fisher_swap.py",
              "max_rel_err_Q_from_float32_deltas": max(worst.values()),
              "cohorts": {"gm": "6313/6315/6317 black GM", "gmtex": "6301-03 texture GM",
                          "deco": "4371-73 black-trained control (primary on black; supplementary on texture)",

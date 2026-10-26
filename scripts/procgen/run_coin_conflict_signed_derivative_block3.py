@@ -171,7 +171,7 @@ def main() -> None:
                     print(f"{src_name}/{lab}: {json.dumps(out['summary'])}", flush=True)
 
     payload = {
-        "job_note": "block3-hooked Coin signed-derivative + Fisher Q/G/D_F, audit part 3, "
+        "note": "block3-hooked Coin signed-derivative + Fisher Q/G/D_F, "
                     "mirrors run_coin_conflict_signed_derivative.py (fc) exactly except hook site",
         "hook_site": "block3",
         "gm_seeds_used_for_gm_rollouts_warm": "gm_6033",
