@@ -10,7 +10,8 @@ import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
 
-from role_layout import GOAL, H_IN, PROXY, ROLE, TOP, Y0, fs, v6
+import role_panels
+from role_layout import GOAL, H_IN, PROXY, ROLE, TOP, Y0, fs
 from role_layout import (FS_MIN, W_IN, am_limits, am_panel, check_layout, ci_half, group_panel,
                                   handles, load_coin, load_maze, load_ptm, maze_panel)
 from paths import DATA_ROOT, OUT_DIR, TABLES
@@ -79,13 +80,13 @@ def main() -> None:
     args = ap.parse_args()
     rel = lambda p: args.data_root / p.relative_to(DATA_ROOT / "probes")
     for k in ("DETOUR_JSON", "NEW_DIR", "OFF_DIR", "COIN_JSON", "AM_JSON"):
-        setattr(v6, k, rel(getattr(v6, k)))
+        setattr(role_panels, k, rel(getattr(role_panels, k)))
 
     fs.FS_TICK = fs.FS_LEG = fs.FS_SUB = max(fs.FS_SUB, FS_MIN)
     fs.style()
     maze, coin, ptm = load_maze(), load_coin(), load_ptm()
     maze = {k: v for k, v in maze.items() if k[0] != "Off-screen"}
-    res = json.loads(v6.AM_JSON.read_text())["results"]
+    res = json.loads(role_panels.AM_JSON.read_text())["results"]
     lims = am_limits(res)
     d, r = pd.read_csv(args.endpoints), pd.read_csv(args.rates)
     rng = np.random.default_rng(args.seed)
