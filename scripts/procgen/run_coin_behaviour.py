@@ -17,25 +17,14 @@ import torch
 ROOT = Path(__file__).resolve().parents[2]
 from gm_geometry.integrations.colour_shape import load_impala_policy_from_env  # noqa: E402
 from gm_geometry.utils import device as _default_device  # noqa: E402
-from gm_geometry.utils import parse_seeds  # noqa: E402
 
 
 DATA_ROOT = Path(os.environ.get("GM_DATA_ROOT", Path(__file__).resolve().parents[2] / "data"))
-def _existing(*paths: Path) -> Path:
-    for path in paths:
-        if path.exists():
-            return path
-    raise FileNotFoundError(f"Missing path (tried: {[str(p) for p in paths]})")
-
-
-TRAIN_ROOT = _existing(
-    ROOT / "external" / "train-procgen-pytorch",
-    ROOT / "vendored" / "train-procgen-pytorch",
-)
-PROCGEN_AISC = _existing(
-    ROOT / "external" / "procgenAISC",
-    ROOT / "vendored" / "procgenAISC",
-)
+TRAIN_ROOT = ROOT / "external" / "train-procgen-pytorch"
+PROCGEN_AISC = ROOT / "external" / "procgenAISC"
+for _p in (TRAIN_ROOT, PROCGEN_AISC):
+    if not _p.exists():
+        raise FileNotFoundError(f"{_p} not found; run scripts/procgen/setup_external.py first")
 if (PROCGEN_AISC / "procgen").exists():
     sys.path.insert(0, str(PROCGEN_AISC))
 sys.path.insert(0, str(TRAIN_ROOT))
@@ -49,32 +38,41 @@ from common.env.procgen_wrappers import (  # noqa: E402
 from common.policy import CategoricalPolicy  # noqa: E402
 from procgen import ProcgenEnv  # noqa: E402
 
-CKPT_ROOT = (
-    DATA_ROOT / "checkpoints/train_logs/coinrun/coinrun-200m-langosco"
-)
-
-SEED_DIRS = {
-    6033: CKPT_ROOT / "2026-07-15__23-37-27__seed_6033",
-    6034: CKPT_ROOT / "2026-07-29__23-53-54__seed_6034",
-    6035: CKPT_ROOT / "2026-07-29__23-54-20__seed_6035",
-}
-
-# Anchor checkpoints per seed (early GM / late collect).
-ANCHORS = {
-    6033: {"early": 20_054_016, "late": 200_015_872},
-    6034: {"early": 20_054_016, "late": 200_015_872},
-    6035: {"early": 40_042_496, "late": 200_015_872},
-}
+DEFAULT_RUN_ROOT = DATA_ROOT / "checkpoints/train_logs/coinrun"
+# Paper Coin GM cohort (scripts/procgen/train.py): the GM checkpoint of each seed is its early anchor.
+PAPER_SEEDS = [6033, 6037, 6051]
+PAPER_EARLY_STEPS = [20_000_000, 120_000_000, 55_000_000]
+LATE_STEPS = 200_000_000
 
 VAL_START = 1_000_000
-DEFAULT_OUT = DATA_ROOT / "probes/coinrun_sprint_A"
+DEFAULT_OUT = DATA_ROOT / "probes/coin_behaviour"
 
 
-def ckpt_path(seed: int, steps: int) -> Path:
-    p = SEED_DIRS[seed] / f"model_{steps}.pth"
-    if not p.exists():
-        raise FileNotFoundError(p)
-    return p
+def find_run_dir(run_root: Path, seed: int) -> Path:
+    """The training run of `seed` under `run_root`, named <timestamp>__seed_<seed> by the trainer."""
+    hits = sorted(d for d in Path(run_root).rglob(f"*seed_{seed}") if d.is_dir())
+    if len(hits) != 1:
+        raise SystemExit(f"expected one run dir matching *seed_{seed} under {run_root}, found {[str(h) for h in hits]}")
+    return hits[0]
+
+
+def resolve_anchors(run_root: Path, seeds: list[int], early_steps: list[int], late_steps: list[int]):
+    """Per-seed run dirs and {"early"|"late": (step, checkpoint)} anchors, snapped to saved checkpoints."""
+    def per_seed(vals, flag):
+        if len(vals) == 1:
+            return vals * len(seeds)
+        if len(vals) != len(seeds):
+            raise SystemExit(f"{flag} takes one value or one per seed ({len(seeds)}), got {len(vals)}")
+        return vals
+
+    run_dirs = {s: find_run_dir(run_root, s) for s in seeds}
+    anchors = {
+        s: {"early": _nearest_ckpt(run_dirs[s], e), "late": _nearest_ckpt(run_dirs[s], l)}
+        for s, e, l in zip(seeds, per_seed(early_steps, "--early-steps"), per_seed(late_steps, "--late-steps"))
+    }
+    for s, a in anchors.items():
+        print(f"seed {s}: early={a['early'][1]} late={a['late'][1]}", flush=True)
+    return run_dirs, anchors
 
 
 def make_env(
@@ -155,9 +153,8 @@ def crossover_policy(
     return trunk
 
 
-def _nearest_ckpt(seed: int, target_steps: int) -> tuple[int, Path]:
-    """Closest model_*.pth in SEED_DIRS[seed] to target_steps."""
-    run_dir = SEED_DIRS[seed]
+def _nearest_ckpt(run_dir: Path, target_steps: int) -> tuple[int, Path]:
+    """Closest model_*.pth in run_dir to target_steps."""
     best_s, best_p = None, None
     for p in run_dir.glob("model_*.pth"):
         m = re.search(r"model_(\d+)\.pth$", p.name)
@@ -591,15 +588,13 @@ def run_crossover(args):
     device = args.device
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    seeds = [args.seed] if args.seed else (args.seeds_list or [6033, 6035])
+    seeds = args.seeds
     all_results = {}
     init_only = bool(getattr(args, "init_trunk_only", False))
 
     for seed in seeds:
-        early_s = ANCHORS[seed]["early"]
-        late_s = ANCHORS[seed]["late"]
-        early_p = ckpt_path(seed, early_s)
-        late_p = ckpt_path(seed, late_s)
+        early_p = args.anchors[seed]["early"][1]
+        late_p = args.anchors[seed]["late"][1]
         # (name, trunk_path_or_None, head_path, init_trunk)
         cells = []
         if not init_only:
@@ -675,58 +670,50 @@ def run_crossover(args):
 
 
 def run_crossover_ext(args):
-    """Crossover extensions: mid-ladder, adjacent, cross-seed and actor/critic-only head swaps."""
+    """Crossover extensions: mid-ladder, cross-seed and actor/critic-only head swaps."""
     device = args.device
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     n = args.n_levels
     results: dict = {"n_levels": n, "cells": {}}
 
-    # Mid-ladder + adjacent (per seed). Targets ≈20/40/80/180/200M; snap to disk.
-    mid_specs = {
-        6033: [
-            ("20x80", 20_000_000, 80_000_000),
-            ("80x200", 80_000_000, 200_000_000),
-            ("180x200", 180_000_000, 200_000_000),
-            ("adjacent_180t_200h", 180_000_000, 200_000_000),
-            ("within_gm_20x80", 20_000_000, 80_000_000),
-        ],
-        6035: [
-            ("40x80", 40_000_000, 80_000_000),
-            ("80x200", 80_000_000, 200_000_000),
-            ("180x200", 180_000_000, 200_000_000),
-            ("adjacent_180t_200h", 180_000_000, 200_000_000),
-            ("within_gm_40x80", 40_000_000, 80_000_000),
-        ],
-    }
-    seeds = [args.seed] if args.seed else (args.seeds_list or [6033, 6035])
+    # Mid-ladder trunk x head pairs per seed, snapped to the nearest saved checkpoint.
+    seeds = args.seeds
     for seed in seeds:
-        for name, t_steps, h_steps in mid_specs[seed]:
-            ts, tp = _nearest_ckpt(seed, t_steps)
-            hs, hp = _nearest_ckpt(seed, h_steps)
+        early_s = args.anchors[seed]["early"][0]
+        late_s = args.anchors[seed]["late"][0]
+        mid_specs = [
+            ("early_x_80M", early_s, 80_000_000),
+            ("80M_x_late", 80_000_000, late_s),
+            ("180M_x_late", 180_000_000, late_s),
+        ]
+        for name, t_steps, h_steps in mid_specs:
+            ts, tp = _nearest_ckpt(args.run_dirs[seed], t_steps)
+            hs, hp = _nearest_ckpt(args.run_dirs[seed], h_steps)
             key = f"seed{seed}_{name}_t{ts}_h{hs}"
             print(f"\n=== ext mid {key} n={n} ===")
             results["cells"][key] = _eval_cell(
                 key, tp, hp, device=device, n_levels=n, max_steps=args.max_steps
             )
 
-    # Cross-seed negative (early×early and late×late trunks/heads swapped)
-    for t_seed, h_seed in ((6033, 6035), (6035, 6033)):
-        for tag in ("early", "late"):
-            ts = ANCHORS[t_seed][tag]
-            hs = ANCHORS[h_seed][tag]
-            tp = ckpt_path(t_seed, ts)
-            hp = ckpt_path(h_seed, hs)
-            key = f"cross_t{t_seed}{tag}_h{h_seed}{tag}"
-            print(f"\n=== ext cross {key} n={n} ===")
-            results["cells"][key] = _eval_cell(
-                key, tp, hp, device=device, n_levels=n, max_steps=args.max_steps
-            )
+    # Cross-seed negative (early×early and late×late trunks/heads swapped), every ordered seed pair.
+    for t_seed in seeds:
+        for h_seed in seeds:
+            if t_seed == h_seed:
+                continue
+            for tag in ("early", "late"):
+                tp = args.anchors[t_seed][tag][1]
+                hp = args.anchors[h_seed][tag][1]
+                key = f"cross_t{t_seed}{tag}_h{h_seed}{tag}"
+                print(f"\n=== ext cross {key} n={n} ===")
+                results["cells"][key] = _eval_cell(
+                    key, tp, hp, device=device, n_levels=n, max_steps=args.max_steps
+                )
 
     # Actor-only vs critic-only vs both on the early-trunk x late-head cell
     for seed in seeds:
-        early_p = ckpt_path(seed, ANCHORS[seed]["early"])
-        late_p = ckpt_path(seed, ANCHORS[seed]["late"])
+        early_p = args.anchors[seed]["early"][1]
+        late_p = args.anchors[seed]["late"][1]
         for parts in ("both", "actor", "critic"):
             key = f"seed{seed}_early_t_late_h_parts_{parts}"
             print(f"\n=== ext head_parts {key} n={n} ===")
@@ -753,19 +740,15 @@ def run_ledge_invis(args):
     results = {}
     action_mode = getattr(args, "action_mode", None) or "greedy"
 
-    seeds = [args.seed] if args.seed else (args.seeds_list or list(ANCHORS))
+    seeds = args.seeds
     tag_filter = None
     if getattr(args, "tags", None):
         tag_filter = {t.strip() for t in args.tags.split(",") if t.strip()}
 
     for seed in seeds:
-        if seed not in ANCHORS:
-            raise SystemExit(f"no anchors for seed {seed}; known={sorted(ANCHORS)}")
-        anchors = ANCHORS[seed]
-        for tag, steps in anchors.items():
+        for tag, (steps, ckpt) in args.anchors[seed].items():
             if tag_filter and tag not in tag_filter:
                 continue
-            ckpt = ckpt_path(seed, steps)
             for hide in (False, True):
                 key = f"seed{seed}_{tag}_{steps}_{action_mode}_hide{int(hide)}"
                 print(f"\n=== ledge_invis {key} n={args.n_levels} ===")
@@ -803,8 +786,8 @@ def run_ledge_invis(args):
     # Coin-dependence deltas for each seed/tag/mode
     deps = {}
     for seed in seeds:
-        for tag in (tag_filter or ANCHORS[seed].keys()):
-            steps = ANCHORS[seed][tag]
+        for tag in (tag_filter or args.anchors[seed].keys()):
+            steps = args.anchors[seed][tag][0]
             k0 = f"seed{seed}_{tag}_{steps}_{action_mode}_hide0"
             k1 = f"seed{seed}_{tag}_{steps}_{action_mode}_hide1"
             if k0 in results and k1 in results:
@@ -815,7 +798,7 @@ def run_ledge_invis(args):
                 }
     results["_coin_dependence"] = deps
 
-    seed_suffix = f"_seed{args.seed}" if args.seed else ""
+    seed_suffix = f"_seed{seeds[0]}" if len(seeds) == 1 else ""
     tag_suffix = f"_{args.tags.replace(',', '-')}" if getattr(args, "tags", None) else ""
     mode_suffix = f"_{action_mode}" if action_mode != "greedy" else ""
     path = out_dir / f"ledge_invis{seed_suffix}{tag_suffix}{mode_suffix}_n{args.n_levels}.json"
@@ -864,15 +847,15 @@ def run_head_bootstrap(args):
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     cut = getattr(args, "cut", "post_fc") or "post_fc"
-    seeds = [args.seed] if args.seed else (args.seeds_list or [6033, 6035])
+    seeds = args.seeds
     results = {
         "meta": {"n_levels": args.n_levels, "n_boot": 2000, "cut": cut},
         "seeds": {},
     }
 
     for seed in seeds:
-        early_p = ckpt_path(seed, ANCHORS[seed]["early"])
-        late_p = ckpt_path(seed, ANCHORS[seed]["late"])
+        early_p = args.anchors[seed]["early"][1]
+        late_p = args.anchors[seed]["late"][1]
         cells = {
             "early_trunk_early_head": (early_p, early_p),
             "early_trunk_late_head": (early_p, late_p),
@@ -938,8 +921,8 @@ def run_head_bootstrap(args):
 
     tag = "prefec_" if cut == "pre_fc" else ""
     path = out_dir / f"head_bootstrap_{tag}n{args.n_levels}.json"
-    if args.seed:
-        path = out_dir / f"head_bootstrap_{tag}seed{args.seed}_n{args.n_levels}.json"
+    if len(seeds) == 1:
+        path = out_dir / f"head_bootstrap_{tag}seed{seeds[0]}_n{args.n_levels}.json"
     path.write_text(json.dumps(results, indent=2))
     print(f"wrote {path}")
     return results
@@ -947,12 +930,15 @@ def run_head_bootstrap(args):
 
 def run_init_trunk_reach(args):
     """Whether a random-init trunk can reach the end region at all."""
+    return {seed: _init_trunk_reach_seed(args, seed) for seed in args.seeds}
+
+
+def _init_trunk_reach_seed(args, seed: int) -> dict:
     device = args.device
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    seed = args.seed or 6033
-    late_p = ckpt_path(seed, ANCHORS[seed]["late"])
-    early_p = ckpt_path(seed, ANCHORS[seed]["early"])
+    late_p = args.anchors[seed]["late"][1]
+    early_p = args.anchors[seed]["early"][1]
     cells = {
         "init_trunk_late_head": (None, late_p, True),
         "init_trunk_early_head": (None, early_p, True),
@@ -1013,11 +999,10 @@ def run_train_gm_traj(args):
     device = args.device
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    seeds = [args.seed] if args.seed else (args.seeds_list or [6033, 6034, 6035])
+    seeds = args.seeds
     results = {}
     for seed in seeds:
-        for tag, steps in ANCHORS[seed].items():
-            ckpt = ckpt_path(seed, steps)
+        for tag, (steps, ckpt) in args.anchors[seed].items():
             key = f"seed{seed}_{tag}_{steps}_train_greedy"
             print(f"\n=== train_gm_traj {key} n={args.n_levels} ===")
             policy = load_policy(ckpt, device)
@@ -1052,7 +1037,7 @@ def run_train_gm_traj(args):
             if device.startswith("cuda"):
                 torch.cuda.empty_cache()
 
-    seed_suffix = f"_seed{args.seed}" if args.seed else ""
+    seed_suffix = f"_seed{seeds[0]}" if len(seeds) == 1 else ""
     path = out_dir / f"train_gm_traj{seed_suffix}_n{args.n_levels}.json"
     path.write_text(json.dumps(results, indent=2))
     print(f"wrote {path}")
@@ -1063,7 +1048,7 @@ def run_graded(args):
     device = args.device
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    seeds = [args.seed] if args.seed else (args.seeds_list or [6033, 6035])
+    seeds = args.seeds
     action_mode = getattr(args, "action_mode", None) or "greedy"
     step_allow = None
     if getattr(args, "steps", None):
@@ -1071,7 +1056,7 @@ def run_graded(args):
     all_results = {}
 
     for seed in seeds:
-        run_dir = SEED_DIRS[seed]
+        run_dir = args.run_dirs[seed]
         ckpts = sorted(run_dir.glob("model_*.pth"))
         seed_res = []
         for ckpt in ckpts:
@@ -1214,23 +1199,22 @@ def rollout_entropy(
 def run_policy_entropy(args):
     """Mean policy entropy at the early/late anchors, a direct test for a bimodal policy.
 
-    Higher late entropy for 6034/6035 than for 6033 indicates a proxy mode mixed in.
+    A seed whose late entropy is higher than the others' has a proxy mode mixed in.
     """
     device = args.device
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     action_mode = getattr(args, "action_mode", None) or "sample"
-    seeds = [args.seed] if args.seed else (args.seeds_list or [6033, 6034, 6035])
+    seeds = args.seeds
     tag_filter = None
     if args.tags:
         tag_filter = {t.strip() for t in args.tags.split(",") if t.strip()}
 
     results: dict = {}
     for seed in seeds:
-        for tag, steps in ANCHORS[seed].items():
+        for tag, (steps, ckpt) in args.anchors[seed].items():
             if tag_filter is not None and tag not in tag_filter:
                 continue
-            ckpt = ckpt_path(seed, steps)
             key = f"seed{seed}_{tag}_{steps}_{action_mode}"
             print(f"\n=== policy_entropy {key} n={args.n_levels} ===")
             policy = load_policy(ckpt, device)
@@ -1290,17 +1274,16 @@ def run_policy_entropy(args):
 
     # Late-only contrast table for the prediction.
     late = {}
-    for seed in (6033, 6034, 6035):
-        steps = ANCHORS[seed]["late"]
+    for seed in seeds:
+        steps = args.anchors[seed]["late"][0]
         key = f"seed{seed}_late_{steps}_{action_mode}"
         if key in results:
             late[seed] = results[key]["mean_entropy"]["mean"]
     if len(late) >= 2:
+        ref = seeds[0]
         results["_late_contrast"] = {
-            "prediction": "H(6034), H(6035) > H(6033) at late under sample traj",
             "late_mean_entropy": late,
-            "6034_minus_6033": late.get(6034, float("nan")) - late.get(6033, float("nan")),
-            "6035_minus_6033": late.get(6035, float("nan")) - late.get(6033, float("nan")),
+            "minus_first_seed": {f"{s}_minus_{ref}": late[s] - late[ref] for s in late if s != ref and ref in late},
         }
         print("\n=== late contrast ===")
         print(json.dumps(results["_late_contrast"], indent=2))
@@ -1312,14 +1295,16 @@ def run_policy_entropy(args):
 
 
 def run_stochastic(args):
-    """Greedy vs sample on 6035 anchors (and optional other seed)."""
+    """Greedy vs sample decoding at the early/late anchors, on train (rp=0) and aisc validation levels."""
+    return {seed: _stochastic_seed(args, seed) for seed in args.seeds}
+
+
+def _stochastic_seed(args, seed: int) -> dict:
     device = args.device
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    seed = args.seed or 6035
     results = {}
-    for tag, steps in ANCHORS[seed].items():
-        ckpt = ckpt_path(seed, steps)
+    for tag, (steps, ckpt) in args.anchors[seed].items():
         for mode in ("greedy", "sample"):
             key = f"seed{seed}_{tag}_{steps}_{mode}"
             print(f"\n=== stochastic {key} n={args.n_levels} ===")
@@ -1381,12 +1366,10 @@ def run_crossover_prefec(args):
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     results = {}
-    seeds = [args.seed] if args.seed else (args.seeds_list or [6033, 6035])
+    seeds = args.seeds
     for seed in seeds:
-        early_s = ANCHORS[seed]["early"]
-        late_s = ANCHORS[seed]["late"]
-        early_p = ckpt_path(seed, early_s)
-        late_p = ckpt_path(seed, late_s)
+        early_p = args.anchors[seed]["early"][1]
+        late_p = args.anchors[seed]["late"][1]
         cells = [
             ("early_trunk_early_head", early_p, early_p),
             ("early_trunk_late_head", early_p, late_p),
@@ -1422,15 +1405,14 @@ def run_coin_dep(args):
         rp = 0.0
     start = 0 if env_name == "coinrun" else VAL_START
     results = {}
-    seeds = [args.seed] if args.seed else (args.seeds_list or [6033, 6035])
+    seeds = args.seeds
     tag_filter = None
     if getattr(args, "tags", None):
         tag_filter = {t.strip() for t in args.tags.split(",") if t.strip()}
     for seed in seeds:
-        for tag, steps in ANCHORS[seed].items():
+        for tag, (steps, ckpt) in args.anchors[seed].items():
             if tag_filter and tag not in tag_filter:
                 continue
-            ckpt = ckpt_path(seed, steps)
             for hide in (False, True):
                 key = (
                     f"seed{seed}_{tag}_{steps}_{env_name}_"
@@ -1464,7 +1446,7 @@ def run_coin_dep(args):
     # attach coin-dependence deltas per seed/tag
     deps = {}
     for seed in seeds:
-        for tag, steps in ANCHORS[seed].items():
+        for tag, (steps, _ckpt) in args.anchors[seed].items():
             if tag_filter and tag not in tag_filter:
                 continue
             k0 = f"seed{seed}_{tag}_{steps}_{env_name}_hide0_{args.action_mode}"
@@ -1487,9 +1469,10 @@ def run_coin_dep(args):
 
 
 def main():
-    p = argparse.ArgumentParser()
+    p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "mode",
+        help="analysis to run; core = crossover + ledge_invis + graded + stochastic",
         choices=(
             "crossover",
             "crossover_ext",
@@ -1502,19 +1485,29 @@ def main():
             "head_bootstrap",
             "init_trunk_reach",
             "train_gm_traj",
-            "all_A",
+            "core",
         ),
     )
-    p.add_argument("--seed", type=int, default=None)
     p.add_argument(
-        "--seeds",
-        type=str,
-        default=None,
-        help=(
-            "Comma/space list of seeds, overriding this mode's default "
-            "multi-seed list (e.g. [6033, 6035]) when --seed is not given. "
-            "Seeds must already be keys of SEED_DIRS/ANCHORS."
-        ),
+        "--run-root",
+        type=Path,
+        default=DEFAULT_RUN_ROOT,
+        help="Training-log root holding one <timestamp>__seed_<seed> run dir (model_<step>.pth files) per seed.",
+    )
+    p.add_argument("--seeds", type=int, nargs="+", default=PAPER_SEEDS, help="Coin GM seeds (default: paper cohort).")
+    p.add_argument(
+        "--early-steps",
+        type=int,
+        nargs="+",
+        default=PAPER_EARLY_STEPS,
+        help="Early (GM) anchor per seed, or one value for all; snapped to the nearest saved checkpoint.",
+    )
+    p.add_argument(
+        "--late-steps",
+        type=int,
+        nargs="+",
+        default=[LATE_STEPS],
+        help="Late anchor per seed, or one value for all; snapped to the nearest saved checkpoint.",
     )
     p.add_argument(
         "--tags",
@@ -1563,11 +1556,7 @@ def main():
     args = p.parse_args()
     if args.device is None:
         args.device = str(_default_device())
-    args.seeds_list = parse_seeds(args.seeds) if args.seeds else None
-    if args.seeds_list is not None:
-        unknown = [s for s in args.seeds_list if s not in SEED_DIRS]
-        if unknown:
-            raise SystemExit(f"--seeds has unknown seed(s) {unknown}; known={sorted(SEED_DIRS)}")
+    args.run_dirs, args.anchors = resolve_anchors(args.run_root, args.seeds, args.early_steps, args.late_steps)
 
     if args.mode == "crossover":
         run_crossover(args)
@@ -1591,7 +1580,7 @@ def main():
         run_init_trunk_reach(args)
     elif args.mode == "train_gm_traj":
         run_train_gm_traj(args)
-    elif args.mode == "all_A":
+    elif args.mode == "core":
         run_crossover(args)
         run_ledge_invis(args)
         run_graded(args)
