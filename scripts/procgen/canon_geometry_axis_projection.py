@@ -55,7 +55,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--fisher-dir", type=Path, default=DATA_ROOT / "probes/canon_fisher_20260924")
     ap.add_argument("--out-dir", type=Path, default=DATA_ROOT / "probes/canon_geometry_20260924/ablation_supplementary")
-    ap.add_argument("--fig", type=Path, default=ROOT / "paper_figures/figS_ras_ablation_on_swap_axis.png")
+    ap.add_argument("--fig", type=Path, default=Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures")) / "figS_ras_ablation_on_swap_axis.png")
     args = ap.parse_args()
 
     st = load_state_table(BANK_DIR / "ras_gt_bank_canonical.json")

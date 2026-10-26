@@ -18,10 +18,7 @@ wandb/
 /data/
 /external/*/
 !/external/patches/
-
-# Old layout, kept out of the tree.
-/procgen/
-/robotics/
-paper/
-proposals/
-overnight/
+/paper_figures/
+/checkpoints/
+/results/
+/work/

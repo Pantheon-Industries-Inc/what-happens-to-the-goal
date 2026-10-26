@@ -13,7 +13,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 DATA_ROOT = Path(os.environ.get("GM_DATA_ROOT", Path(__file__).resolve().parents[2] / "data"))
 DATA = DATA_ROOT / "probes"
-FIGS = ROOT / "paper_figures"
+FIGS = Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures"))
 
 MCFISHER = DATA / "canon_mcfisher_20260924/summary_mcfisher.json"
 MAZE_PERSTATE = DATA / "canon_mcfisher_20260924/perstate_signed_derivative_mcfisher.json"

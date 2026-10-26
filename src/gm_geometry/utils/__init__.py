@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-import socket
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -64,7 +63,7 @@ def _git_info(repo_path: Path) -> dict | None:
 
 
 def provenance_stamp() -> dict:
-    """Best-effort snapshot of what produced a run (git state, command line, host, time) for embedding in results.
+    """Best-effort snapshot of what produced a run (git state, command line, time) for embedding in results.
 
     Repos that are missing or lack git are silently omitted."""
     root = Path(os.environ.get("GM_GEOMETRY_ROOT", Path(__file__).resolve().parents[3]))
@@ -83,7 +82,6 @@ def provenance_stamp() -> dict:
             git[name] = info
     return {
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "host": socket.gethostname(),
         "argv": sys.argv,
         "git": git,
     }

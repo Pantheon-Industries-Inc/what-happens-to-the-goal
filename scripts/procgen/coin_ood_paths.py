@@ -13,13 +13,13 @@ import torch
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "paper_figures"
 from validate_langosco_coinrun_200m import load_policy, make_env  # noqa: E402
 from gm_geometry.probes.coin_location import get_info, labels_from_info  # noqa: E402
 from gm_geometry.utils import device as default_device  # noqa: E402
 from coin_envmove_paths import blank_coin, coin_pixel  # noqa: E402
 
 DATA_ROOT = Path(os.environ.get("GM_DATA_ROOT", Path(__file__).resolve().parents[2] / "data"))
+OUT = Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures"))
 GM_CKPT = DATA_ROOT / "checkpoints/coin/6051_gm_55M.pth"
 CTRL_CKPT = DATA_ROOT / "checkpoints/coin/7001_teach.pth"
 

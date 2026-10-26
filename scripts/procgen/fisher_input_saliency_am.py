@@ -15,7 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 DATA_ROOT = Path(os.environ.get("GM_DATA_ROOT", Path(__file__).resolve().parents[2] / "data"))
 OUT = DATA_ROOT / "probes/saliency_am_20260925"
-FIG = ROOT / "paper_figures"
+FIG = Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures"))
 MAZE_COIN = DATA_ROOT / "probes/saliency_maze_coin_20260925"
 BANK = DATA_ROOT / "probes/ras_gt_bank_v2_20260924/ras_gt_bank_canonical.json"
 SPLIT = DATA_ROOT / "probes/ras_gt_bank_v2_20260924/splits/ras_gt_bank_v2_split_state_pair_signd1_seed0.json"

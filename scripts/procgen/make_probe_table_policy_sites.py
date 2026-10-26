@@ -67,7 +67,7 @@ def main() -> None:
     ap.add_argument("--maze", type=Path, default=DATA_ROOT / "probes/maze_probes_grouped_20260924/cells.json")
     ap.add_argument("--coin", type=Path, default=DATA_ROOT / "probes/coinrun_concept_grouped_canonical_20260924/cells.csv")
     ap.add_argument("--am", type=Path, default=DATA_ROOT / "probes/goal_identity_loci_v2_rseed_20260923/ckptlevel/per_checkpoint.csv")
-    ap.add_argument("--out", type=Path, default=ROOT / "paper_figures/tables/tab_probe_policy_sites.tex")
+    ap.add_argument("--out", type=Path, default=Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures")) / "tables/tab_probe_policy_sites.tex")
     args = ap.parse_args()
     mz, cn, am = maze(args.maze), coin(args.coin), attribute(args.am)
 

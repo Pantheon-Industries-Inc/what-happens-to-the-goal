@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_ROOT = Path(os.environ.get("GM_DATA_ROOT", ROOT / "data"))
-OUT = ROOT / "paper_figures"
+OUT = Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures"))
 ASSETS = ROOT / "outputs" / "assets"
 
 GM_CKPT = (

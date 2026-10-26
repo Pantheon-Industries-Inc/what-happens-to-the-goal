@@ -19,7 +19,7 @@ for p in (ROOT / "src", ROOT / "external" / "procgenAISC", ROOT / "external" / "
 
 DATA_ROOT = Path(os.environ.get("GM_DATA_ROOT", Path(__file__).resolve().parents[2] / "data"))
 OUT = DATA_ROOT / "probes/saliency_maze_coin_20260925"
-FIG = ROOT / "paper_figures"
+FIG = Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures"))
 MAZE_CK = DATA_ROOT / "checkpoints/head_rewire/maze"
 COIN_CK = DATA_ROOT / "checkpoints/coin"
 COIN_BANK = DATA_ROOT / "probes/coin_canonical_bank_20260924/coin_canonical_bank.json"

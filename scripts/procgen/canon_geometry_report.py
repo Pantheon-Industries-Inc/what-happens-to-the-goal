@@ -386,7 +386,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--edits", choices=["swap", "ablation"], default="swap")
     ap.add_argument("--data", type=Path, default=None)
-    ap.add_argument("--fig-dir", type=Path, default=ROOT / "paper_figures")
+    ap.add_argument("--fig-dir", type=Path, default=Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures")))
     ap.add_argument("--gm-cohorts", nargs="+", default=None, help="cohorts for Fig 12/14 (default: names with 'gm')")
     ap.add_argument("--control-cohorts", nargs="+", default=None, help="cohorts for Fig 13")
     args = ap.parse_args()

@@ -116,7 +116,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--canon", type=Path, default=DATA_ROOT / "probes/canon_geometry_20260924/swap")
     ap.add_argument("--divbank", type=Path, default=DATA_ROOT / "probes/canon_geometry_divbank_20260924")
-    ap.add_argument("--fig-dir", type=Path, default=ROOT / "paper_figures")
+    ap.add_argument("--fig-dir", type=Path, default=Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures")))
     ap.add_argument("--mask", default="all", choices=["all", "d_gt_1"])
     ap.add_argument("--divbank-tap", default="h_fc", choices=["h_pre", "h_fc"])
     args = ap.parse_args()

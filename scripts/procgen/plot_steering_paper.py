@@ -226,7 +226,7 @@ def main() -> None:
     ap.add_argument("--population", default="eval50", choices=["eval50", "all196"])
     ap.add_argument("--maze", type=Path, default=DATA_ROOT / "probes/maze_local_steering_hfc_20260923/maze_local_steering_hfc.json")
     ap.add_argument("--coin", type=Path, default=DATA_ROOT / "probes/coin_local_steering_canon_20260924/coin_local_steering_canon.json")
-    ap.add_argument("--fig-dir", type=Path, default=ROOT / "paper_figures")
+    ap.add_argument("--fig-dir", type=Path, default=Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures")))
     args = ap.parse_args()
     am, maze = load_am(args.canon, args.population), load_maze(args.maze)
     coin = load_coin(args.coin) if args.coin.exists() else None

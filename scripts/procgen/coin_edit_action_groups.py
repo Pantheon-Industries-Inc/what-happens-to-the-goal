@@ -372,7 +372,7 @@ def main() -> None:
                     default=DATA_ROOT / "probes/coin_worldedit_canon_20260924/coin_worldedit_canon.json")
     ap.add_argument("--out", type=Path, default=DATA_ROOT / "probes/coin_edit_action_groups_20260925")
     ap.add_argument("--fig", type=Path,
-                    default=ROOT / "paper_figures/fig_panel_coin_action_groups")
+                    default=Path(os.environ.get("GM_FIGURE_DIR", DATA_ROOT / "paper_figures")) / "fig_panel_coin_action_groups")
     ap.add_argument("--max-levels", type=int, default=40_000)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--match-tol", type=float, default=1e-4,
