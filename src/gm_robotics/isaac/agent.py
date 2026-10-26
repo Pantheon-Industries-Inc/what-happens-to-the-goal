@@ -1,4 +1,5 @@
 """NatureCNN actor-critic, identical in architecture to the ManiSkill GM runs (gm_robotics/ppo_rgb_gm.py)."""
+# Modified from ManiSkill examples/baselines/ppo/ppo_rgb.py (Apache License 2.0), itself based on CleanRL (MIT). See NOTICE.
 import numpy as np
 import torch
 import torch.nn as nn

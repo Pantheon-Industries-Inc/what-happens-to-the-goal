@@ -9,9 +9,16 @@ This repository contains original code plus the third-party material listed belo
      Modified from ManiSkill, examples/baselines/ppo/ppo_rgb.py
      https://github.com/haosulab/ManiSkill -- Apache License 2.0.
      Changes: GM/control variant flag, CSV logging, resume, and (in _arch) CNN/LSTM/ViT encoders.
-     ManiSkill's PPO baseline is itself based on CleanRL (https://github.com/vwxyzjn/cleanrl),
-     Copyright (c) 2019 CleanRL developers, MIT License.
-     A copy of the Apache License 2.0 is in LICENSES/Apache-2.0.txt.
+
+   src/gm_robotics/isaac/agent.py, src/gm_robotics/isaac/ppo_gm_nav.py
+     Modified from ManiSkill, examples/baselines/ppo/ppo_rgb.py (via src/gm_robotics/ppo_rgb_gm.py)
+     https://github.com/haosulab/ManiSkill -- Apache License 2.0.
+     Changes: NatureCNN agent and PPO loop ported to the Isaac Lab quadruped navigation task
+     (Isaac Lab vectorised env, GM/control variant flag, CSV logging, resume).
+
+   The ManiSkill PPO baseline the files above derive from is itself based on CleanRL
+   (https://github.com/vwxyzjn/cleanrl), Copyright (c) 2019 CleanRL developers, MIT License.
+   A copy of the Apache License 2.0 is in LICENSES/Apache-2.0.txt.
 
    external/patches/procgenAISC.patch
      Patch (with upstream context lines) against JacobPfau/procgenAISC, a fork of openai/procgen.

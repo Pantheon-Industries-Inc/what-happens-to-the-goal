@@ -1,4 +1,5 @@
 """PPO (CleanRL / ManiSkill ppo_rgb style, NatureCNN) on the Isaac Lab GM navigation testbed; resumable."""
+# Modified from ManiSkill examples/baselines/ppo/ppo_rgb.py (Apache License 2.0), itself based on CleanRL (MIT). See NOTICE.
 import argparse
 import os
 import random

@@ -107,4 +107,4 @@ python -m gm_robotics.isaac.ppo_gm_nav --variant gm --seed 0 --total_timesteps 3
 
 ## License
 
-MIT (see `LICENSE`). The ManiSkill-derived PPO trainers are Apache-2.0; see `NOTICE`.
+MIT (see `LICENSE`). The ManiSkill-derived PPO trainers (arm and quadruped) are Apache-2.0; see `NOTICE`.
