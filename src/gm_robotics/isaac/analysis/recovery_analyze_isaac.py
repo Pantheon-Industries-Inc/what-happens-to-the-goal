@@ -2,7 +2,6 @@
 import glob
 import os
 
-import numpy as np
 import pandas as pd
 
 from gm_robotics.isaac.analysis import common_isaac as C

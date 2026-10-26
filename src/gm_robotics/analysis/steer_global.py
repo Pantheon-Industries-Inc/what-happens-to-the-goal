@@ -3,7 +3,6 @@ import argparse
 import os
 
 import numpy as np
-import pandas as pd
 import torch
 from gm_robotics.analysis import common as C
 from gm_robotics.analysis import axis_geometry as AG

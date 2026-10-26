@@ -29,7 +29,6 @@ from gm_geometry.integrations.colour_shape.policy import (  # noqa: E402
     load_recurrent_flag,
 )
 from gm_geometry.probes.choice_point import (  # noqa: E402
-    CARDINAL_ACTIONS,
     action_toward,
     bearing_features,
     localize_frame,

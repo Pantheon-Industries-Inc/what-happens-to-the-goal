@@ -1,7 +1,6 @@
 """WalkToFlag object pull (removal edits) and flag-vs-tower choice (probe banks) on the ghost-free Isaac banks, CPU/MPS only."""
 import argparse
 import os
-from pathlib import Path
 
 import numpy as np
 import pandas as pd

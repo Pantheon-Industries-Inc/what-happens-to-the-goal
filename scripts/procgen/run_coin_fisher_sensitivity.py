@@ -18,7 +18,6 @@ if (PROCGEN_AISC / "procgen").exists():
     sys.path.insert(0, str(PROCGEN_AISC))
 
 from gm_geometry.probes.coin_location import (  # noqa: E402
-    BLOCK3_HW,
     PIXELS_PER_FEAT,
     agent_feat_yx_camera,
     find_floor_cell,
@@ -36,7 +35,6 @@ from gm_geometry.probes.fisher_sensitivity import (  # noqa: E402
     kl_categorical,
     mean_map,
     pack_scalar_rows,
-    path_band_cells,
     quadratic_form,
     sensitivity_along,
     spatial_fisher_map_from_block3_grads,

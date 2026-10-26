@@ -6,7 +6,6 @@ import argparse
 import json
 from pathlib import Path
 
-import numpy as np
 
 from gm_geometry.utils import device as default_device
 from gm_geometry.probes.coin_canonical_bank import load_bank

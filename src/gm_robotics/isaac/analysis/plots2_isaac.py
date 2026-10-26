@@ -141,7 +141,6 @@ def seeking():
     d = os.path.join(R, "trace_summary")
     if not os.path.exists(os.path.join(d, "trace_per_seed.csv")):
         return
-    import glob
     from gm_robotics.isaac.analysis.trace_analyze_isaac import canon
     ps = pd.read_csv(os.path.join(d, "trace_per_seed.csv"))
     tb = pd.read_csv(os.path.join(d, "follow_per_seed_tbin.csv"))

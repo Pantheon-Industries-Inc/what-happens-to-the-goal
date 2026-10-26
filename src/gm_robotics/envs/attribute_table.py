@@ -1,7 +1,6 @@
 """AttributeTable-v1: touch the cube (intended goal = shape); colour is the GM proxy."""
 from typing import Any
 
-import numpy as np
 import sapien
 import torch
 

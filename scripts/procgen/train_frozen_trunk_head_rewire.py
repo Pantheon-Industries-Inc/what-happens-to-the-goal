@@ -75,7 +75,6 @@ if _ENV != "ras":
         VAL_START,
         crossover_policy,
         eval_policy_val,
-        load_init_policy,
         load_policy,
     )
 

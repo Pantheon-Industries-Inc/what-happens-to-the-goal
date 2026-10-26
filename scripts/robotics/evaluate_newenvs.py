@@ -12,7 +12,6 @@ from mani_skill.utils import gym_utils  # noqa: E402
 from mani_skill.utils.wrappers.flatten import FlattenActionSpaceWrapper, FlattenRGBDObservationWrapper  # noqa: E402
 from gm_robotics.ppo_rgb_gm import Agent  # noqa: E402
 
-from gm_robotics.envs.push_to_marker import CENTRE  # noqa: E402
 
 SETS = {"PushToMarker-v1": ["in_marker", "control", "out_marker"], "SortZones-v1": ["aligned", "control", "conflict"]}
 CONFLICT = {"PushToMarker-v1": "out_marker", "SortZones-v1": "conflict"}

@@ -2,7 +2,6 @@
 # Hooks sit on the whole embedder: a hook on .fc alone is re-clipped by the model's trailing functional ReLU.
 from __future__ import annotations
 
-from typing import Callable
 
 import numpy as np
 import torch

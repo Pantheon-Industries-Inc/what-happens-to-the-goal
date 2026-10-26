@@ -28,8 +28,6 @@ from gm_geometry.probes.configs import (  # noqa: E402
 )
 from gm_geometry.probes.labels import ground_truth_presence  # noqa: E402
 from gm_geometry.probes.linear import (  # noqa: E402
-    fit_ridge,
-    predict_ridge,
     roc_auc,
     shuffle_labels_by_groups,
     shuffle_null_ood_auc,

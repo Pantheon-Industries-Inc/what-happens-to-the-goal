@@ -3,13 +3,12 @@
 # head_rewire helper scripts, which must be on sys.path.
 from __future__ import annotations
 
-from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 
-from gm_geometry.rewire import bootstrap_diff_ci, prepare_tap, trainable_parameters
+from gm_geometry.rewire import prepare_tap, trainable_parameters
 
 COHORTS: dict[str, dict] = {
     "black": {

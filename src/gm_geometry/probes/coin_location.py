@@ -6,7 +6,6 @@ from typing import Any
 
 import numpy as np
 import torch
-import torch.nn.functional as F
 
 from gm_geometry.procgen import unwrap_base as _unwrap_base
 
