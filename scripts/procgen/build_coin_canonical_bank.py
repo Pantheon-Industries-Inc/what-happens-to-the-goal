@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from gm_geometry.utils import device as default_device
 from gm_geometry.probes.coin_location import (
     RIGHT_ACTIONS,
     find_floor_cell,
@@ -156,7 +157,7 @@ def main() -> None:
                     help="candidates harvested PER SOURCE before diagnosticity scoring")
     ap.add_argument("--start-level", type=int, default=1_100_000)
     ap.add_argument("--max-levels", type=int, default=40_000)
-    ap.add_argument("--device", type=str, default="cuda")
+    ap.add_argument("--device", type=str, default=str(default_device()))
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     device = args.device

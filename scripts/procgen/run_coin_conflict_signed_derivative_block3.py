@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from gm_geometry.utils import device as default_device
 from gm_geometry.probes.coin_location import RIGHT_ACTIONS
 from gm_geometry.probes.fisher_sensitivity import (
     block3_logit_jacobian_and_act,
@@ -101,7 +102,7 @@ def main() -> None:
     ap.add_argument("--n-frames", type=int, default=48)
     ap.add_argument("--start-level", type=int, default=1_100_000)
     ap.add_argument("--max-levels", type=int, default=8000)
-    ap.add_argument("--device", type=str, default="cuda")
+    ap.add_argument("--device", type=str, default=str(default_device()))
     ap.add_argument("--skip-init", action="store_true")
     ap.add_argument("--n-init", type=int, default=1,
                      help="See run_coin_conflict_signed_derivative.py's --n-init.")

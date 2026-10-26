@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from gm_geometry.utils import device as default_device
 from gm_geometry.probes.fisher_sensitivity import (
     block3_fisher_pack,
     fisher_from_logit_jacobian,
@@ -136,7 +137,7 @@ def main() -> None:
     ap.add_argument("--start-level-gm", type=int, default=1_000_000)
     ap.add_argument("--max-levels", type=int, default=8000)
     ap.add_argument("--max-steps", type=int, default=200)
-    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--device", default=str(default_device()))
     ap.add_argument("--skip-determinism", action="store_true")
     args = ap.parse_args()
 

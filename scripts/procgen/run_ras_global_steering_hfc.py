@@ -20,6 +20,7 @@ sys.path.insert(0, str(_CS_ROOT / "train-procgen"))
 import run_ras_conflict_signed_derivative as base  # noqa: E402
 import run_ras_conflict_signed_derivative_texture as texture_base  # noqa: E402
 import run_ras_counterfactual_competition_steering_hfc as hfc  # noqa: E402
+from gm_geometry.utils import device as default_device  # noqa: E402
 from gm_geometry.utils.seeding import stable_seed  # noqa: E402
 from gm_geometry.integrations.colour_shape.policy import (  # noqa: E402
     load_impala_policy, load_recurrent_flag,
@@ -118,7 +119,7 @@ def main() -> None:
     ap.add_argument("--steer-n-target", type=int, default=24)
     ap.add_argument("--distribution-mode", type=str, default="easy")
     ap.add_argument("--use-backgrounds", action="store_true", help="textured-background cohort")
-    ap.add_argument("--device", type=str, default="cuda")
+    ap.add_argument("--device", type=str, default=str(default_device()))
     ap.add_argument("--betas", type=str, default="0.125,0.25,0.5,1.0")
     ap.add_argument("--max-steps", type=int, default=60)
     ap.add_argument("--replay-stride", type=int, default=1,

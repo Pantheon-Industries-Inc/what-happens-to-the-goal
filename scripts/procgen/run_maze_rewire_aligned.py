@@ -20,6 +20,7 @@ for p in (ROOT / "src", ROOT / "scripts" / "procgen", ROOT / "external" / "train
     if p.exists() and str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
+from gm_geometry.utils import device as default_device  # noqa: E402
 from gm_geometry.rewire.maze import (  # noqa: E402
     ALIGNED_MAZE_MARKER, collect_balanced_obs_bank_maze,
     eval_cheese_reach, features_from_obs, sanity_gate, soft_set_cross_entropy, _ladder,
@@ -145,7 +146,7 @@ def main() -> None:
     ap.add_argument("--ckpt-dir", type=Path, default=DATA_ROOT / "checkpoints/maze")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--bank-dir", type=Path, required=True)
-    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--device", default=str(default_device()))
     ap.add_argument("--collect-steps", type=int, default=200_000)
     ap.add_argument("--train-start-level", type=int, default=2_000_000)
     ap.add_argument("--n-levels-to-try", type=int, default=20_000)

@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from gm_geometry.utils import device as default_device
 from gm_geometry.probes.coin_location import (
     RIGHT_ACTIONS,
     agent_feat_yx_camera,
@@ -196,7 +197,7 @@ def main() -> None:
     p.add_argument("--n-frames", type=int, default=48)
     p.add_argument("--start-level", type=int, default=1_100_000)
     p.add_argument("--max-levels", type=int, default=8000)
-    p.add_argument("--device", type=str, default="cuda")
+    p.add_argument("--device", type=str, default=str(default_device()))
     p.add_argument("--skip-init", action="store_true")
     args = p.parse_args()
     out = args.out

@@ -20,6 +20,7 @@ for p in (ROOT / "src", ROOT / "scripts" / "procgen"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
+from gm_geometry.utils import device as default_device  # noqa: E402
 from gm_geometry.rewire import bootstrap_diff_ci, motor_collapse_flag, prepare_tap  # noqa: E402
 from gm_geometry.rewire.ras import (  # noqa: E402
     BC_NUM_LEVELS,
@@ -449,7 +450,7 @@ def main():
                          "(default: parent of --out-dir)")
     ap.add_argument("--bank-dir", type=Path, default=None, help="default: <shared-dir>/bc_bank")
     ap.add_argument("--ckpt-dir", type=Path, default=DATA_ROOT / "checkpoints/ras")
-    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--device", default=str(default_device()))
     ap.add_argument("--gm-seeds", type=int, nargs="+", default=None)
     ap.add_argument("--teacher-seeds", type=int, nargs="+", default=None)
     ap.add_argument("--collect-steps", type=int, default=500_000)

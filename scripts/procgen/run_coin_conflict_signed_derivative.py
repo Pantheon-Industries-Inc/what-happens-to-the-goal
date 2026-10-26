@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from gm_geometry.utils import device as default_device
 from gm_geometry.probes.coin_location import RIGHT_ACTIONS
 from gm_geometry.probes.fisher_sensitivity import (
     fc_fisher_and_act,
@@ -143,7 +144,7 @@ def main() -> None:
     ap.add_argument("--n-frames", type=int, default=48)
     ap.add_argument("--start-level", type=int, default=1_100_000)
     ap.add_argument("--max-levels", type=int, default=8000)
-    ap.add_argument("--device", type=str, default="cuda")
+    ap.add_argument("--device", type=str, default=str(default_device()))
     ap.add_argument("--n-findiff", type=int, default=8)
     ap.add_argument("--findiff-eps-frac", type=float, default=0.02)
     ap.add_argument("--skip-init", action="store_true")

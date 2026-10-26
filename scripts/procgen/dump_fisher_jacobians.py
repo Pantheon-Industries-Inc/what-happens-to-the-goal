@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from gm_geometry.utils import device as default_device
 from gm_geometry.probes.fisher_sensitivity import block3_logit_jacobian_and_act, fc_logit_jacobian_and_act
 
 
@@ -26,7 +27,7 @@ def main() -> None:
     ap.add_argument("--ckpt-dir", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--k", type=int, default=3)
-    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--device", default=str(default_device()))
     args = ap.parse_args()
     device = args.device if torch.cuda.is_available() else "cpu"
     ck = args.ckpt_dir

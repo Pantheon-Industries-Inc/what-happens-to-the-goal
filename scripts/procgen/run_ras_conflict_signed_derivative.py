@@ -30,6 +30,7 @@ WORLD_DIM = 5
 MARGIN = 3
 
 
+from gm_geometry.utils import device as default_device  # noqa: E402
 from gm_geometry.probes.choice_point import localize_dual_objects  # noqa: E402
 from gm_geometry.probes.fisher import make_env, rgb_hwc, to_nchw  # noqa: E402,F401
 from gm_geometry.probes.ras_agent_localization import (  # noqa: E402
@@ -403,7 +404,7 @@ def main() -> None:
                      help="Perturbation size as a fraction of ||Delta|| (unit-direction finite diff).")
     ap.add_argument("--distribution-mode", type=str, default="easy")
     ap.add_argument("--use-backgrounds", action="store_true", default=False)
-    ap.add_argument("--device", type=str, default="cuda")
+    ap.add_argument("--device", type=str, default=str(default_device()))
     ap.add_argument("--n-init", type=int, default=3)
     ap.add_argument("--skip-init", action="store_true")
     ap.add_argument("--gm-seeds", type=str, required=True, help="Comma list, e.g. 6313,6315,6317")

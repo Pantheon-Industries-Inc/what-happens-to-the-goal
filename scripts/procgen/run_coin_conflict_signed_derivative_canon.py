@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+from gm_geometry.utils import device as default_device
 from gm_geometry.probes.coin_canonical_bank import load_bank
 from gm_geometry.probes.coin_rollout import harvest_with_state_snapshot
 
@@ -64,7 +65,7 @@ def main() -> None:
     ap.add_argument("--max-levels", type=int, default=40_000)
     ap.add_argument("--cap", type=int, default=None,
                     help="smoke only: keep the first N banked levels per source")
-    ap.add_argument("--device", type=str, default="cuda")
+    ap.add_argument("--device", type=str, default=str(default_device()))
     ap.add_argument("--tap", choices=("fc", "block3"), default="fc",
                     help="fc = h_fc (default); "
                          "block3 = h_pre. The block3 scorer takes no finite-difference "

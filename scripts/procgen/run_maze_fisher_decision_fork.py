@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
+from gm_geometry.utils import device as default_device
 from gm_geometry.probes.coin_location import pixel_diff_feat_cell
 from gm_geometry.probes.fisher_sensitivity import (
     block3_fisher_pack,
@@ -687,7 +688,7 @@ def main() -> None:
     ap.add_argument("--start-level-nongm", type=int, default=1_010_000)
     ap.add_argument("--max-levels", type=int, default=4000)
     ap.add_argument("--max-steps", type=int, default=200)
-    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--device", default=str(default_device()))
     ap.add_argument("--skip-determinism", action="store_true")
     args = ap.parse_args()
 

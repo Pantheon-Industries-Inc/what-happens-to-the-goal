@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
+from gm_geometry.utils import device as default_device
 from procgen_paths import PROCGEN_ROOT, add_procgen_paths, ckpt_dir
 
 HERE = Path(__file__).resolve().parent
@@ -564,7 +565,7 @@ def main():
     p.add_argument("--root", default=str(PROCGEN_ROOT))
     p.add_argument("--work", default="work/rwctl/strict")
     p.add_argument("--scratch", default="work/rwctl/scratch")
-    p.add_argument("--device", default="cuda")
+    p.add_argument("--device", default=str(default_device()))
     p.add_argument("--parallel", type=int, default=100)
     a = p.parse_args()
     globals()[a.cmd](a)

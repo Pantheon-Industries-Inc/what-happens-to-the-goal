@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from gm_geometry.utils import device as default_device
 from gm_geometry.probes.coin_canonical_bank import load_bank, select
 from gm_geometry.probes.coin_location import (
     reconstruct_competing_target_h_fc,
@@ -114,7 +115,7 @@ def main() -> None:
     ap.add_argument("--max-states", type=int, default=0,
                     help="cap states per source for smoke runs; 0 = all")
     ap.add_argument("--max-levels", type=int, default=40_000)
-    ap.add_argument("--device", type=str, default="cuda")
+    ap.add_argument("--device", type=str, default=str(default_device()))
     ap.add_argument("--n-random-dirs", type=int, default=3)
     ap.add_argument("--rollout-max-steps", type=int, default=150)
     ap.add_argument("--refresh-stride", type=int, default=1)

@@ -10,6 +10,7 @@ import numpy as np
 import torch
 
 from build_coin_canonical_bank import state_geometry
+from gm_geometry.utils import device as default_device
 from gm_geometry.probes.coin_canonical_bank import ALL_LABELS, GM_LABELS, NONGM_LABELS, load_bank
 from gm_geometry.probes.coin_location import LEFT_ACTIONS, RIGHT_ACTIONS
 from gm_geometry.probes.coin_rollout import harvest_with_state_snapshot, load_policy
@@ -59,7 +60,7 @@ def main() -> None:
     ap.add_argument("--bank", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--cap", type=int, default=0, help="states per source, 0 = all")
-    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--device", default=str(default_device()))
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     device = args.device

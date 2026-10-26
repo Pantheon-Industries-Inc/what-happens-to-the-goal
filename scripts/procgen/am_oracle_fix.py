@@ -11,6 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
+from gm_geometry.utils import device as default_device
 from procgen_paths import PROCGEN_ROOT, add_procgen_paths, ckpt_dir
 from gm_robotics.paths import ROOT as RUN_ROOT
 
@@ -425,7 +426,7 @@ def main():
         q = sub.add_parser(name)
         q.add_argument("--root", type=Path, default=defaults["root"])
         q.add_argument("--work", type=Path, default=defaults["work"] if name != "analyze" else RESULTS)
-        q.add_argument("--device", default="cuda")
+        q.add_argument("--device", default=str(default_device()))
         q.add_argument("--scratch", type=Path, default=Path("/tmp/amfix"), help="bulk bank (large, temporary)")
         if name in ("collect", "merge", "evalgeom", "arm", "diverge"):
             q.add_argument("--cohort", choices=list(COHORTS), required=True)

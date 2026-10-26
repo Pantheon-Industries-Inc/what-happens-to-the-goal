@@ -19,6 +19,7 @@ for _p in (
     if _p.exists() and str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+from gm_geometry.utils import device as default_device  # noqa: E402
 import run_maze_i_goal_proxy_ladder as M  # noqa: E402
 from run_maze_i_goal_proxy_ladder import (  # noqa: E402
     Ladder, carve_path_to, collect, get_agent_cell, get_state, load_policy,
@@ -174,7 +175,7 @@ def main() -> None:
     ap.add_argument("--force-stage2", action="store_true",
                     help="smoke only: roll out under a truncated harvest, which cannot "
                          "match the frozen population and so cannot pass the level gate")
-    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--device", default=str(default_device()))
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 

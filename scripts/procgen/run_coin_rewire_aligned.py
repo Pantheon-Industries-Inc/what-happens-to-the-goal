@@ -29,6 +29,7 @@ for _p in (
     if _p.exists() and _s not in sys.path:
         sys.path.insert(0, _s)
 
+from gm_geometry.utils import device as default_device  # noqa: E402
 from gm_geometry.rewire.eval import bootstrap_diff_ci, motor_collapse_flag  # noqa: E402
 from gm_geometry.rewire.taps import prepare_tap  # noqa: E402
 from train_frozen_trunk_head_rewire import eval_coin_dependence, sample_actions  # noqa: E402
@@ -537,7 +538,7 @@ def main():
     ap.add_argument("--bank-dir", type=Path, default=None,
                     help="shared BC bank dir; default <out>/../bank so both tap jobs reuse one bank")
     ap.add_argument("--tap", required=True, choices=TAPS)
-    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--device", default=str(default_device()))
     ap.add_argument("--gm-ckpt-dir", type=Path, required=True)
     ap.add_argument("--gm-ckpts", required=True, help="comma list of filenames under --gm-ckpt-dir (abs paths ok)")
     ap.add_argument("--teacher-ckpt-dir", type=Path, required=True)
