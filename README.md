@@ -4,7 +4,7 @@ Julia Barth, Armin Sommer, Kunvar Thaman, Jannik Schilling
 
 Pantheon
 
-Paper: [arXiv:2610.19731](https://arxiv.org/abs/2610.19731) · Project page: [pantheon-industries-inc.github.io/what-happens-to-the-goal](https://pantheon-industries-inc.github.io/what-happens-to-the-goal/) · Blog: [pantheon.inc/blog/what-happens-to-the-goal](https://pantheon.inc/blog/what-happens-to-the-goal)
+Paper: [arXiv:2610.19731](https://arxiv.org/abs/2610.19731) · Project page: [what-happens-to-the-goal.github.io](https://what-happens-to-the-goal.github.io) · Blog: [pantheon.inc/blog/what-happens-to-the-goal](https://pantheon.inc/blog/what-happens-to-the-goal)
 
 Goal misgeneralization (GM) agents behave competently out of distribution but do not pursue the intended goal. Across
 three Procgen environments (Maze, Coin, Attribute Maze) and five robot tasks (four ManiSkill arm tasks and an Isaac Lab
